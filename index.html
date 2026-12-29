@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sidd Maheshwari</title>
+<meta name="claude:search" content="Personal website of Sidd Maheshwari. One quiet white page with a pencil-dot drawing that rearranges itself as you scroll through what he is building, his story from Ahmedabad to Fort Worth and Dallas, his run for TCU student body treasurer, what he believes and what he is into, plus My One Day, a list of things he wants to do in life with a photo for each. Also a portfolio, personal homepage or about me page.">
+<meta name="description" content="Hi, I'm Sidd. This is what I'm building, my story from Ahmedabad to Dallas, and what I believe.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sidd Maheshwari">
+<meta property="og:description" content="What I'm building, my story from Ahmedabad to Dallas, and what I believe.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d3202f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#686868,#a0a0a0);--line:light-dark(#dedede,#303030);--red:light-dark(#d3202f,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.end{--bg:light-dark(#0b0b0b,#fff);--ink:light-dark(#f2f2f2,#141414);--soft:light-dark(#a0a0a0,#686868);--line:light-dark(#303030,#dedede);--red:light-dark(#ff5a5f,#d3202f)}
+html,body{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html,body,.stage{transition:background-color .6s}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--soft)}
+a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:12px 28px;font-weight:500;font-size:15px}
+header a{text-decoration:none;padding:10px 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);padding-left:244px}
+.stage{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1}
+#art{display:block;width:100%;height:100%;color:var(--ink)}
+.text{grid-column:1;grid-row:1}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0;max-width:500px}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1;margin:0 0 26px;text-wrap:balance}
+h1{font-size:clamp(56px,6.6vw,96px)}
+h2{font-size:clamp(38px,4vw,56px)}
+p{margin:0 0 18px;text-wrap:pretty}
+.lead{font-size:20px;line-height:1.5}
+nav{position:fixed;z-index:2;left:28px;top:50%;transform:translateY(-50%);display:grid}
+nav a{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px;color:var(--soft);text-decoration:none;transition:color .25s}
+nav a::before{content:"";width:16px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.22,1,.36,1)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a:hover::before,nav a[aria-current]::before{width:32px}
+nav a[aria-current]::before{background:var(--red);height:2px}
+dl{margin:10px 0 0;border-top:1px solid var(--line)}
+dl>div{padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:2px 0 0;color:var(--soft);font-size:16px;line-height:1.5}
+.truths dt{font:400 26px/1.2 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.truths dd{margin-top:5px}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:10px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;transition:transform .2s}
+.go:hover{transform:translateY(-2px)}
+[hidden]{display:none!important}
+:root.day header{background:var(--bg)}
+#one-day{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;padding-left:max(28px,7vw)}
+.photo{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1;margin:0;padding:68px 28px 22px 0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+#frame{position:relative;overflow:hidden;background:var(--line)}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+#frame img.on{opacity:1}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:var(--soft)}
+#place{color:var(--ink)}
+.list{grid-column:1;grid-row:1;max-width:560px;padding:17svh 0 40svh}
+.list h1{margin-bottom:20px}
+.list ol{list-style:none;margin:30px 0 40px;padding:0}
+.list button{position:relative;display:block;width:100%;padding:15px 0;border:0;background:none;text-align:left;cursor:pointer;font:400 clamp(24px,2.05vw,30px)/1.22 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--soft);text-wrap:pretty;transition:color .3s}
+.list button:hover,.list button[aria-current]{color:var(--ink)}
+.list button::before{content:"";position:absolute;right:calc(100% + 12px);top:calc(15px + .58em);width:0;height:2px;background:var(--red);transition:width .35s cubic-bezier(.22,1,.36,1)}
+.list button[aria-current]::before{width:min(4vw,32px)}
+@media(max-width:1080px){main{padding-left:204px}nav a{font-size:14px}}
+@media(max-width:900px){
+ body{font-size:16px}header{padding:4px 20px;font-size:15px}
+ main{display:block;padding:0}
+ .stage{height:40svh;z-index:1;background:var(--bg);padding-top:44px}
+ .stage::after{content:"";position:absolute;inset:100% 0 auto;height:22px;background:linear-gradient(var(--bg),transparent)}
+ section{min-height:0;max-width:600px;margin:0 auto;padding:34px 20px 72px;scroll-margin-top:40svh}
+ #top{padding-top:22px;padding-bottom:56px}
+ #hello{min-height:60svh;justify-content:flex-start}
+ h1{margin-bottom:14px}h2{margin-bottom:20px}.lead{font-size:18px}
+ nav{position:static;z-index:auto;transform:none;margin-top:8px}nav a{min-height:44px;font-size:16px;color:var(--ink);padding:0}
+ nav a[aria-current]::before,nav a::before{width:16px;height:1px;background:var(--red)}
+ nav a[href="#top"]{display:none}
+}
+@media(max-width:900px) and (min-height:521px){
+ #one-day{display:block;padding:0}
+ .photo{height:46svh;z-index:1;background:var(--bg);padding:48px 20px 8px;gap:6px}
+ figcaption{font-size:13px}
+ .list{max-width:none;padding:20px 20px 22svh}
+ .list button{font-size:23px;padding:13px 0}
+ .list button::before{display:none}
+}
+@media(max-width:900px) and (max-height:520px){.stage{position:relative;height:80svh}section{scroll-margin-top:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="#top">Sidd Maheshwari</a><a href="https://www.linkedin.com/in/siddhant-maheshwari-/" target="_blank" rel="noopener">LinkedIn</a></header>
+<main id="home">
+<div class="stage"><canvas id="art" role="img" aria-label=""></canvas></div>
+<div class="text">
+
+<section id="top" data-art="globe" data-alt="A dotted globe with a red line from Ahmedabad, India to Dallas, Texas">
+<h1>Hi, I'm Sidd.</h1>
+<p class="lead">I grew up in Ahmedabad, moved to Texas on my own at 17, and live in Dallas now. I like building things, and I love hearing how other people got where they are.</p>
+<nav aria-label="Sections"><a href="#top">Hi</a><a href="#building">What I'm building</a><a href="#story">My story</a><a href="#believe">What I believe</a><a href="#into">What I'm into</a><a href="#one-day">My One Day</a><a href="#hello">Say hello</a></nav>
+</section>
+
+<section id="building" data-art="house" data-alt="A dotted drawing of a house of cards with one red card at the top">
+<h2>What I'm building</h2>
+<p>I don't come from a software background, so I build with AI. I describe what I want, try it, and keep fixing it until it feels simple.</p>
+<dl>
+<div><dt>A poker odds app</dt><dd>Tap in your cards and see your chance of winning. It updates as people fold.</dd></div>
+<div><dt>Little AI helpers</dt><dd>They take the repetitive parts out of my week.</dd></div>
+<div><dt>Startup memos</dt><dd>Short write-ups on young companies I find interesting.</dd></div>
+<div><dt>This website</dt><dd>One set of dots that redraws itself as you scroll.</dd></div>
+</dl>
+</section>
+
+<section id="story" data-art="case" data-alt="A dotted drawing of a suitcase with a red luggage tag">
+<h2>My story</h2>
+<p class="lead">I grew up in Ahmedabad, India.</p>
+<p>Every summer, my dad would switch my cartoons to the stock market news. I resented that channel, until one day the red and green bars began to tell me stories.</p>
+<p>In my last year of school I was elected student council president. During the pandemic I started Teenocracy, an online community where teens shared their journeys and learned from each other.</p>
+</section>
+
+<section id="tcu" data-nav="story" data-art="frog" data-alt="A dotted drawing of a horned frog wearing a red bandana">
+<h2>Fort Worth</h2>
+<p class="lead">At 17, I moved across the world to Texas Christian University on a full-tuition scholarship.</p>
+<p>I missed my mom's cooking, and playing cricket in the garden with my younger brother. I also became a Horned Frog. I joined Frog Aides, helped run the Indian Cultural Association, and graduated magna cum laude in 2025.</p>
+</section>
+
+<section id="treasurer" data-nav="story" data-art="pin" data-alt="A dotted drawing of a red campaign button that says Sidd for Treasurer">
+<h2>I ran for treasurer</h2>
+<p class="lead">In 2024 I ran for Student Body Treasurer at TCU. My poster asked, "What will this guy change?"</p>
+<dl>
+<div><dt>Transparency</dt><dd>You know where every penny of your student fee goes.</dd></div>
+<div><dt>Efficiency</dt><dd>This year's money goes to this year's students.</dd></div>
+<div><dt>Value for your money</dt><dd>Traditions like the fall concert get full support.</dd></div>
+<div><dt>Companionship</dt><dd>I show up as a fellow Frog first.</dd></div>
+</dl>
+<p style="margin-top:22px">I finished second. One line from that poster is still something I believe.</p>
+</section>
+
+<section id="dallas" data-nav="story" data-art="dallas" data-alt="A dotted drawing of the Dallas skyline with Reunion Tower in red">
+<h2>Dallas</h2>
+<p class="lead">Dallas is home now.</p>
+<p>I interned here twice, at Trive Capital in 2023 and Russell Reynolds in 2024, then moved over after I graduated.</p>
+<p>By day I work in private markets. After that, I'm usually building something.</p>
+</section>
+
+<section id="believe" data-art="compass" data-alt="A dotted drawing of a compass with a red needle">
+<h2>What I believe</h2>
+<dl class="truths">
+<div><dt>Support is a two-way street.</dt><dd>If I'm asking for it from you, you're definitely getting it from me.</dd></div>
+<div><dt>Start small, but start.</dt><dd>However small the first step is, taking it is what matters.</dd></div>
+<div><dt>Plans get dangerous when you stop reflecting.</dt><dd>I once chased goals so hard I forgot to ask if they'd make me happy.</dd></div>
+<div><dt>Learn something new every week.</dt><dd>My dad would always ask, "So, what did you learn this week? Tell me something new."</dd></div>
+<div><dt>Money is for independence, not for things.</dt><dd>That's what drew me to finance in the first place.</dd></div>
+<div><dt>Learn to work with AI, not against it.</dt><dd>I argued this in a college paper in 2021, a year before ChatGPT.</dd></div>
+</dl>
+</section>
+
+<section id="into" data-art="record" data-alt="A dotted drawing of a vinyl record and a red cricket ball">
+<h2>What I'm into</h2>
+<p><strong>Sport.</strong> Cricket (India, always), tennis and lifting. Still chasing a 225 bench.</p>
+<p><strong>Poker.</strong> It's how the odds app started.</p>
+<p><strong>Meditation.</strong> When I told my mom one of my college classes began with it, she said, "So I'm paying for you to sit in silence?"</p>
+<p><strong>Coffee.</strong> More than I'd admit, though I still miss the full-milk kind back home.</p>
+<p><strong>Music.</strong> My Spotify is coming here soon.</p>
+<p><strong>One day.</strong> I keep a list of things I want to do in this life, like a wrestling camp in Dagestan.</p>
+<a class="go" href="#one-day">See My One Day</a>
+</section>
+
+<section id="hello" data-art="plane" data-alt="A dotted drawing of a paper plane with a red trail">
+<h2>Say hello</h2>
+<p class="lead">If something here made you smile or made you curious, send me a message. Happy to share my resume too, just ask.</p>
+<a class="go" href="https://www.linkedin.com/in/siddhant-maheshwari-/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+</section>
+
+</div>
+</main>
+
+<main id="one-day" hidden>
+<figure class="photo"><div id="frame"></div><figcaption><span id="place"></span><a id="by" target="_blank" rel="noopener"></a></figcaption></figure>
+<div class="list">
+<h1>My One Day</h1>
+<p class="lead">Things I want to do in this life. A few are famous, but most of them nobody talks about. I'll keep adding to the list.</p>
+<ol>
+<li data-photo="lights" data-place="Lofoten, Norway" data-by="David Becker" data-from="https://unsplash.com/photos/6l_BHnEgKmY"><button type="button">Stand under the northern lights.</button></li>
+<li data-photo="dagestan" data-place="Dagestan, Russia" data-by="Evgeny Matveev" data-from="https://unsplash.com/photos/eNENm6rxTjc"><button type="button">Spend two weeks at a wrestling camp in the mountains of Dagestan.</button></li>
+<li data-photo="mongolia" data-place="Mongolia" data-by="naraa .in.ub" data-from="https://unsplash.com/photos/Hb0bl_gYorU"><button type="button">Ride a horse through the mountains of Mongolia.</button></li>
+<li data-photo="kailash" data-place="Mount Kailash, Tibet" data-by="Raimond Klavins" data-from="https://unsplash.com/photos/jjr93dEketA"><button type="button">Walk all the way around Mount Kailash, the mountain I can't stop thinking about.</button></li>
+<li data-photo="volcano" data-place="Volcán de Fuego, Guatemala" data-by="Ben Turnbull" data-from="https://unsplash.com/photos/-S_iUQ87TXM"><button type="button">Trek up close to an active volcano and watch it erupt.</button></li>
+<li data-photo="sicily" data-place="Ragusa, Sicily" data-by="Antonio Sessa" data-from="https://unsplash.com/photos/yeLgLTP1lW0"><button type="button">Skip the Amalfi Coast and get lost in the hill towns of Tuscany and Sicily.</button></li>
+<li data-photo="verona" data-place="Verona, Italy" data-by="Antonio Sessa" data-from="https://unsplash.com/photos/vEbo1NX2qMo"><button type="button">Hear an opera at night in Verona's Roman arena.</button></li>
+<li data-photo="polynesia" data-place="Moorea, French Polynesia" data-by="Nico Smit" data-from="https://unsplash.com/photos/TgyXuH_Qo2s"><button type="button">Island-hop through French Polynesia, all the way out to the Marquesas.</button></li>
+<li data-photo="silence" data-place="Morning meditation" data-by="Anway Pawar" data-from="https://unsplash.com/photos/NuCQpsHbeH4"><button type="button">Sit in silence for ten days at a Vipassana retreat in India.</button></li>
+<li data-photo="theyyam" data-place="Kannur, Kerala" data-by="Firosnv" data-from="https://unsplash.com/photos/kiSo7m18YsU"><button type="button">Stay up all night for Theyyam in Kerala, where dancers become gods.</button></li>
+<li data-photo="rickshaw" data-place="Chennai, India" data-by="Akshob Ram Kumar" data-from="https://unsplash.com/photos/nY6orvNum0o"><button type="button">Drive a rickshaw across India with a friend.</button></li>
+<li data-photo="bridge" data-place="Q'eswachaka, Peru" data-by="Jonathan Phelps" data-from="https://unsplash.com/photos/SCs0f_nzl6o"><button type="button">Watch four villages in Peru rebuild the last Inca rope bridge out of grass.</button></li>
+<li data-photo="coffee" data-place="Ethiopian coffee" data-by="Amanuel Kebede" data-from="https://unsplash.com/photos/v-NdnkoKEQs"><button type="button">Drink coffee in Kaffa, the Ethiopian forest where it still grows wild.</button></li>
+<li data-photo="svaneti" data-place="Mestia, Georgia" data-by="Aleko Kezevadze" data-from="https://unsplash.com/photos/IYnzyr5P3pk"><button type="button">Hike past thousand-year-old stone towers in Svaneti, high in the Caucasus.</button></li>
+<li data-photo="kokboru" data-place="Cholpon-Ata, Kyrgyzstan" data-by="Helen Owl" data-from="https://commons.wikimedia.org/wiki/File:Kok-boru_2018_World_Nomad_Games.jpg"><button type="button">Watch kok boru in Kyrgyzstan, a game like polo but far wilder.</button></li>
+<li data-photo="tristan" data-place="Tristan da Cunha" data-by="Hector John Periquin" data-from="https://unsplash.com/photos/47KxYlqxDiw"><button type="button">Take the week-long boat to Tristan da Cunha, the most remote island people live on.</button></li>
+<li data-photo="pamir" data-place="Pamir Highway, Tajikistan" data-by="Thomas Lipke" data-from="https://unsplash.com/photos/nGFLmGNf6TE"><button type="button">Drive the Pamir Highway and sleep in family homes along the way.</button></li>
+<li data-photo="singsing" data-place="Papua New Guinea" data-by="Spencer Wungin" data-from="https://unsplash.com/photos/LPI79dMg19A"><button type="button">Stand in the middle of a sing-sing in Papua New Guinea, where a hundred tribes dance.</button></li>
+</ol>
+<a class="go" href="#top">Back to the start</a>
+</div>
+</main>
+<script>
+{
+/* Land on a 2-degree grid from Natural Earth (public domain): lengths of sea and land in turn, north to south */
+const LAND=new Uint8Array(16200);{let at=0,land=0;for(const[,d,a]of"11RILK2pBBLCZ1CB1bCEDBFEYQFlE1QCKBCFEbRBqC1TDDBBBBGLTmCNNNDBCrDBBDBDBBCBEBCKQmCMVBCaBKCPBCHECCIKNBBXCNBFDBGWBKCBKJLCBJCDCBCBBDBCDEINWJMDBCBvBIFpEFFKYOBBBMB1BCCDnBBDGHGJENFCEBBB1alJCBBHEZFC1bHHBcIELDYGC1PCBBENEIWIECBjGD1HFBDBUBLWHHcCFBBCD1GJEQBQYCKZDFBF1GKDiYCLXCBCC1SGBlkaCB1RBBtBBbBBDCa1TBBueFBZUBxCBucBCeHBICBBFCqybeHDCCFGECpDCuagEEBCCBEBKCmFBvYhFIBBCBMCgEBGBwXjCEDBBGLCiCCDCyWjIHBDBBqDBCEzTkKMqFC1DRkOBEBu1LIHBjdBk1KBBGIBhYBHCh1MBBFqYCHBBFb1PEHCgaBLFXCB1OEECEBdcBJGJCI1WECCIBbbCIHGFGBB1XGkbCGKEGHGB1VEhdBEMDJFGB1XCidBBODJGFB1YBFDaeCCMCJBCCIB1XBBBBIXgNBBBIBCB1kKXfPBVB1aNVCBBEVYBBCFD1dOeSaBBBED1dPeRbCEEBB1bRbRdCDEGC1VUZPfCCDBCDBBBBD1QXYOgBIBHE1PXXOhDNFEB1KVYOmBDBHCBBGB1IVZN2STZOEBoDDB1STZOEBlGDCKB1IQaNDDkICC1UPaMEDkM1UPbLECiRHB1KNdLEChS1SLfKFBiT1RLgIpU1PLhIpU1PLiGrT1PKjFsEFJ1QH1jBKGLB1EJ1uFMB1DG2OC1CEBB1zCMC1EE2BBLC1EE2NC1FE3TE1QB2DD3WD3WC".matchAll(/(\d*)([A-Za-z])/g)){const n=52*d+a.charCodeAt()-(a>"Z"?71:65);if(land)LAND.fill(1,at,at+n);at+=n;land^=1}}
+const S=360,R=146,rad=Math.PI/180,$=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)");
+let seed=7;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* The globe seen from above the Atlantic, so both ends of the trip show */
+const la0=45*rad,lo0=-12*rad;
+const vec=(la,lo)=>{la*=rad;lo=lo*rad-lo0;const x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);return[x,y*Math.cos(la0)-z*Math.sin(la0),y*Math.sin(la0)+z*Math.cos(la0)]};
+const HOME=vec(23.02,72.57),DALLAS=vec(32.78,-96.8),spot=v=>[S/2+R*v[0],S/2-R*v[1]];
+const trip=f=>{const a=Math.acos(HOME[0]*DALLAS[0]+HOME[1]*DALLAS[1]+HOME[2]*DALLAS[2]),p=Math.sin((1-f)*a)/Math.sin(a),q=Math.sin(f*a)/Math.sin(a),h=1+.1*Math.sin(Math.PI*f);return spot(HOME.map((v,i)=>(v*p+DALLAS[i]*q)*h))};
+function globe(g){const im=g.createImageData(S,S);
+ for(let j=0;j<S;j++)for(let i=0;i<S;i++){const x=(i-S/2)/R,y=(S/2-j)/R,r=x*x+y*y;if(r>1)continue;
+  const z=Math.sqrt(1-r),Y=y*Math.cos(la0)+z*Math.sin(la0),Z=z*Math.cos(la0)-y*Math.sin(la0),la=Math.asin(Y)/rad,lo=(Math.atan2(x,Z)+lo0)/rad;
+  const c=Math.floor(((lo+540)%360)/2),w=Math.min(89,Math.floor((90-la)/2)),land=LAND[w*180+c];
+  const dark=Math.max(0,Math.min(1,.5+.5*(x-y)*.75));
+  im.data[4*(j*S+i)+3]=255*(land?.42+.5*dark:.025+.13*dark*dark+(r>.975?.5:0))}
+ g.putImageData(im,0,0)}
+
+/* Drawings: ink and red are drawn apart, darkness decides how many dots land there */
+const box=(g,x,y,w,h,r,a,line)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(a){g.globalAlpha=a;g.fill()}if(line){g.globalAlpha=.95;g.lineWidth=line;g.stroke()}g.globalAlpha=1};
+const poly=(g,p,a,line=2)=>{g.beginPath();p.forEach(q=>g.lineTo(...q));g.closePath();if(a){g.globalAlpha=a;g.fill()}g.globalAlpha=.95;g.lineWidth=line;if(line)g.stroke();g.globalAlpha=1};
+const cut=(g,f)=>{g.globalCompositeOperation="destination-out";f();g.globalCompositeOperation="source-over"};
+const turn=(g,x,y,a,f)=>{g.save();g.translate(x,y);g.rotate(a);f();g.restore()};
+const seam=(g,f)=>turn(g,250,248,.5,f);
+const ART={
+ globe:{n:.1,ink:globe},
+ house:{n:.05,ink(g){const T=92,H=84,card=(x,y,u,v,a)=>{const p=[[x,y],[u,v],[u+20,v-11],[x+20,y-11]];cut(g,()=>poly(g,p,1,0));poly(g,p,a)};
+  for(let r=0;r<3;r++){const y=310-86*r,x0=32+46*r;for(let i=0;i<3-r;i++){const x=x0+T*i;card(x+3,y,x+46,y-H,.1);if(r<2)card(x+46,y-H,x+T-3,y,.6)}
+   if(r<2)card(x0+28,y-H-1,x0+T*(3-r)-28,y-H-1,.32)}
+  box(g,14,316,332,5,3,.28)},
+  red(g){poly(g,[[170,54],[213,138],[233,127],[190,43]],.85)}},
+ frog:{n:.09,ink(g){turn(g,176,176,.32,()=>{g.lineCap=g.lineJoin="round";
+  for(const s of[-1,1])for(const[a,b,c,d,e,f]of[[44,-26,92,-44,106,-86],[46,66,100,74,96,122]]){g.globalAlpha=.6;g.lineWidth=18;g.beginPath();g.moveTo(a*s,b);g.lineTo(c*s,d);g.lineTo(e*s,f);g.stroke();g.globalAlpha=.9;g.lineWidth=4;for(const t of[-11,0,11]){g.beginPath();g.moveTo(e*s,f);g.lineTo(e*s+t,f+(f<0?-22:22));g.stroke()}}
+  g.globalAlpha=1;poly(g,[[-26,92],[26,92],[7,146],[0,176],[-7,146]],.6);
+  for(let a=0;a<6.28;a+=.196){const x=Math.cos(a),y=Math.sin(a);poly(g,[[66*x-7*y,22+84*y+7*x],[82*x,22+101*y],[66*x+7*y,22+84*y-7*x]],.8,0)}
+  cut(g,()=>{g.beginPath();g.ellipse(0,22,67,86,0,0,7);g.fill()});const q=g.createRadialGradient(-20,0,10,0,22,90);q.addColorStop(0,"#0003");q.addColorStop(1,"#000a");g.fillStyle=q;g.beginPath();g.ellipse(0,22,67,86,0,0,7);g.fill();g.lineWidth=2;g.stroke();g.fillStyle="#000";
+  for(const s of[-1,1])for(const[x,y,r]of[[26,24,10],[30,54,11],[22,82,8]]){g.globalAlpha=.75;g.beginPath();g.ellipse(x*s,y,r,r*.8,0,0,7);g.fill()}g.globalAlpha=1;
+  for(const s of[-1,1]){poly(g,[[34*s,-88],[66*s,-96],[38*s,-74]],.95);poly(g,[[36*s,-74],[72*s,-66],[36*s,-58]],.95);poly(g,[[30*s,-60],[56*s,-38],[20*s,-50]],.95)}
+  const head=()=>{g.beginPath();g.moveTo(-34,-48);g.bezierCurveTo(-52,-84,-26,-128,0,-130);g.bezierCurveTo(26,-128,52,-84,34,-48);g.closePath()};
+  cut(g,()=>{head();g.fill()});g.globalAlpha=.38;head();g.fill();g.globalAlpha=.95;g.lineWidth=2.5;g.stroke();g.globalAlpha=1;
+  for(const s of[-1,1]){cut(g,()=>{g.beginPath();g.arc(25*s,-88,9,0,7);g.fill()});g.beginPath();g.arc(25*s,-88,5.5,0,7);g.fill()}
+  cut(g,()=>poly(g,[[-46,-52],[46,-52],[42,-34],[0,24],[-42,-34]],1,6))})},
+  red(g){turn(g,176,176,.32,()=>{g.lineJoin="round";poly(g,[[-42,-50],[42,-50],[38,-35],[0,18],[-38,-35]],.8);cut(g,()=>{for(const[x,y]of[[-22,-38],[0,-38],[22,-38],[-11,-22],[11,-22],[0,-6]]){g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}})})}},
+ pin:{n:.84,ink(g){box(g,96,326,168,7,4,.35);g.lineWidth=2.5;g.beginPath();g.arc(180,170,142,0,7);g.stroke();g.lineWidth=9;g.globalAlpha=.4;g.beginPath();g.arc(180,170,137,.1,1.9);g.stroke()},
+  red(g){const q=g.createRadialGradient(130,110,20,180,170,134);q.addColorStop(0,"#0001");q.addColorStop(1,"#0004");g.fillStyle=q;g.beginPath();g.arc(180,170,131,0,7);g.fill();g.lineWidth=5;g.stroke();
+   g.fillStyle="#000";g.textAlign="center";const say=(t,y,f)=>{g.font=f;g.lineWidth=7;cut(g,()=>g.strokeText(t,180,y));g.fillText(t,180,y)};say("SIDD",190,"700 90px Georgia,serif");say("FOR TREASURER",228,"700 24px Georgia,serif");say("2024",100,"700 30px Georgia,serif")}},
+ record:{n:.34,ink(g){const q=g.createLinearGradient(40,50,250,270);q.addColorStop(0,"#0006");q.addColorStop(.45,"#000d");q.addColorStop(1,"#0007");g.fillStyle=q;g.beginPath();g.arc(148,150,128,0,7);g.fill();g.fillStyle="#000";
+  cut(g,()=>{g.lineWidth=3;for(let r=56;r<122;r+=13){g.beginPath();g.arc(148,150,r,0,7);g.stroke()}g.beginPath();g.arc(148,150,42,0,7);g.fill()});
+  g.lineWidth=2;g.beginPath();g.arc(148,150,128,0,7);g.stroke();g.beginPath();g.arc(148,150,5,0,7);g.fill();
+  g.lineJoin="round";for(const w of[15,6])(w>9?f=>cut(g,f):f=>f())(()=>{g.lineWidth=w;g.beginPath();g.moveTo(322,44);g.lineTo(286,122);g.lineTo(236,150);g.stroke();g.lineWidth=w+8;g.beginPath();g.moveTo(247,144);g.lineTo(229,154);g.stroke();g.beginPath();g.arc(322,44,w+8,0,7);g.fill()});
+  cut(g,()=>{g.beginPath();g.arc(250,248,77,0,7);g.fill()});
+  seam(g,()=>{g.lineWidth=2;[-6,6].forEach(d=>{g.beginPath();g.ellipse(-34+d,0,46,82,0,-.98,.98);g.stroke()});for(let a=-.92;a<.95;a+=.15){const x=-34+46*Math.cos(a),y=82*Math.sin(a);g.beginPath();g.moveTo(x-5,y);g.lineTo(x+5,y);g.stroke()}})},
+  red(g){g.globalAlpha=.45;g.beginPath();g.arc(148,150,38,0,7);g.fill();g.globalAlpha=1;cut(g,()=>{g.beginPath();g.arc(148,150,9,0,7);g.fill();g.beginPath();g.arc(250,248,77,0,7);g.fill()});
+   const q=g.createRadialGradient(222,214,6,250,248,74);q.addColorStop(0,"#0002");q.addColorStop(.5,"#0008");q.addColorStop(1,"#000e");g.fillStyle=q;g.beginPath();g.arc(250,248,72,0,7);g.fill();
+   seam(g,()=>cut(g,()=>{g.lineWidth=21;g.beginPath();g.ellipse(-34,0,46,82,0,-1.2,1.2);g.stroke()}))}},
+ case:{n:.08,ink(g){
+  g.lineWidth=9;g.globalAlpha=.85;g.beginPath();g.roundRect(138,64,84,54,14);g.stroke();g.globalAlpha=1;cut(g,()=>box(g,46,100,268,190,18,1));
+  const q=g.createLinearGradient(46,100,314,290);q.addColorStop(0,"#0002");q.addColorStop(1,"#000a");g.fillStyle=q;box(g,46,100,268,190,18,1,2.5);g.fillStyle="#000";
+  [96,240].forEach(x=>{box(g,x,100,24,190,0,.62,1.5);cut(g,()=>box(g,x+4,172,16,24,2,1));box(g,x+4,172,16,24,2,.1,2)});
+  [[46,100],[290,100],[46,266],[290,266]].forEach(([x,y])=>box(g,x,y,24,24,6,.75));box(g,46,194,268,1.6,0,.9);box(g,34,300,292,5,3,.28);
+  cut(g,()=>turn(g,196,150,.22,()=>box(g,-20,-6,44,76,6,1)))},
+  red(g){g.lineWidth=2.5;g.beginPath();g.moveTo(178,112);g.quadraticCurveTo(188,130,196,152);g.stroke();turn(g,196,150,.22,()=>{box(g,-16,-2,36,68,5,.82,2);cut(g,()=>{g.beginPath();g.arc(2,8,4,0,7);g.fill();box(g,-8,24,20,3,1,1);box(g,-8,32,20,3,1,1);box(g,-8,40,13,3,1,1)})})}},
+ dallas:{n:.1,ink(g){const b=(p,a)=>{cut(g,()=>poly(g,p,1,0));poly(g,p,a)},rows=(x,y,w,h,s)=>{g.globalAlpha=.55;for(let j=y;j<y+h;j+=s)g.fillRect(x,j,w,1.6);g.globalAlpha=1};
+  b([[86,302],[86,214],[126,214],[126,302]],.18);
+  b([[108,302],[108,104],[150,104],[150,302]],.14);g.lineWidth=2;for(let y=104;y<302;y+=66){g.beginPath();g.moveTo(108,y);g.lineTo(150,y+66);g.moveTo(150,y);g.lineTo(108,y+66);g.stroke()}for(const x of[116,129,142])box(g,x-1,x==129?68:82,2.4,38,0,.95);
+  b([[262,302],[262,134],[270,120],[283,114],[296,120],[304,134],[304,302]],.24);
+  b([[216,302],[216,176],[238,98],[262,176],[262,302]],.42);poly(g,[[238,98],[262,176],[262,302],[238,302]],.5);
+  b([[158,302],[158,82],[166,82],[166,62],[174,62],[174,44],[198,44],[198,62],[206,62],[206,82],[214,82],[214,302]],.72);
+  b([[306,302],[306,222],[346,222],[346,302]],.4);rows(306,230,40,68,9);rows(86,222,20,76,9);
+  for(const x of[42,51,60])box(g,x,150,3.4,152,0,.95);box(g,30,166,45,4,2,.8);box(g,8,303,344,5,3,.35);for(const[x,w]of[[44,30],[120,60],[204,44],[270,52]])box(g,x,320,w,3,2,.25)},
+  red(g){const q=g.createRadialGradient(44,120,3,53,130,28);q.addColorStop(0,"#0004");q.addColorStop(1,"#000d");g.fillStyle=q;g.beginPath();g.arc(53,130,26,0,7);g.fill()}},
+ compass:{n:.12,ink(g){turn(g,180,180,0,()=>{const q=g.createLinearGradient(-120,-120,120,120);q.addColorStop(0,"#0002");q.addColorStop(1,"#000c");g.fillStyle=q;g.beginPath();g.arc(0,0,146,0,7);g.fill();g.lineWidth=2.5;g.stroke();g.fillStyle="#000";
+  cut(g,()=>{g.beginPath();g.arc(0,0,122,0,7);g.fill()});g.beginPath();g.arc(0,0,122,0,7);g.stroke();
+  for(let i=0;i<72;i++)turn(g,0,0,i*Math.PI/36,()=>box(g,-1,-116,2,i%18?i%6?5:10:16,0,.8));
+  g.font="600 27px Georgia,serif";g.textAlign="center";[["N",0,-74],["E",86,9],["S",0,93],["W",-86,9]].forEach(a=>g.fillText(...a));
+  turn(g,0,0,.62,()=>{cut(g,()=>poly(g,[[0,-104],[20,0],[0,104],[-20,0]],1,5));poly(g,[[0,98],[15,0],[-15,0]],.75)});cut(g,()=>{g.beginPath();g.arc(0,0,7,0,7);g.fill()});g.beginPath();g.arc(0,0,4,0,7);g.fill()})},
+  red(g){turn(g,180,180,.62,()=>{poly(g,[[0,-98],[15,0],[-15,0]],.9);cut(g,()=>{g.beginPath();g.arc(0,0,8,0,7);g.fill()})})}},
+ plane:{n:.07,ink(g){
+  poly(g,[[322,72],[66,168],[142,204]],.12);poly(g,[[322,72],[142,204],[158,286],[188,226]],.8);poly(g,[[322,72],[188,226],[262,262]],.3);poly(g,[[158,286],[188,226],[208,236]],.55)},
+  red(g){g.lineWidth=3;g.setLineDash([13,11]);g.beginPath();g.moveTo(24,322);g.bezierCurveTo(60,250,96,340,128,268);g.stroke()}}
+};
+const cv=$("art"),c=cv.getContext("2d"),N=innerWidth>900?10000:6000,made={};
+function scatter(draw,n,o){if(!n)return;const k=document.createElement("canvas");k.width=k.height=S;const g=k.getContext("2d",{willReadFrequently:true});draw(g);
+ const d=g.getImageData(0,0,S,S).data,sum=new Float64Array(S*S);let t=0;for(let i=0;i<S*S;i++)sum[i]=t+=d[4*i+3];
+ for(let i=0,j=0;i<n;i++){const r=(i+rnd())/n*t;while(j>0&&sum[j-1]>r)j--;while(sum[j]<r)j++;o.push(j%S+rnd(),Math.floor(j/S)+rnd())}}
+function make(k){if(made[k])return made[k];const a=ART[k],r=Math.round(N*a.n),o=[];
+ if(a.red)scatter(a.red,r,o);else for(let i=0;i<r;i++){const p=trip(i/(r-1)),w=i>r*.97||i<r*.03?5:1.5,q=rnd()*6.3,m=Math.sqrt(rnd())*w;o.push(p[0]+m*Math.cos(q),p[1]+m*Math.sin(q))}
+ scatter(a.ink,N-r,o);return made[k]={p:Float32Array.from(o),r}}
+
+/* One set of dots, moved from drawing to drawing */
+const cur=new Float32Array(2*N),from=new Float32Array(2*N),late=new Float32Array(N),bend=new Float32Array(N);let to,was=0,name="",t0=0,span=1,frame=0,W=0,H=0,mx=-999,my=-999;
+for(let i=0;i<N;i++){late[i]=rnd()*.45;bend[i]=(rnd()-.5)*46;cur[2*i]=S/2+(rnd()-.5)*S*2.2;cur[2*i+1]=S/2+(rnd()-.5)*S*1.7}
+function show(k){if(k==name)return;const first=!name;name=k;from.set(cur);was=to?to.r:N;to=make(k);
+ if(first){const h=spot(HOME);was=to.r;for(let i=0;i<to.r;i++){from[2*i]=h[0];from[2*i+1]=h[1];late[i]=.45}}
+ span=still.matches||document.hidden?1:first?2400:1200;t0=performance.now();ask()}
+const ask=()=>{if(!frame)frame=requestAnimationFrame(draw)};
+function draw(now){frame=0;if(!W||!to)return;const css=getComputedStyle(cv),t=Math.min(1,Math.max(0,(now-t0)/span)),k=Math.min(W,H*1.02)/S*(W>620?.94:1),ox=(W-S*k)/2,oy=(H-S*k)/2,z=W>620?1.45:1.15,px=(mx-ox)/k,py=(my-oy)/k,dpr=cv.width/W;
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);const red=css.getPropertyValue("--dot"),ink=css.color;let last="";
+ for(let i=0;i<N;i++){let e=Math.min(1,Math.max(0,(t-late[i])/.55));e=e<.5?4*e*e*e:1-(-2*e+2)**3/2;const a=2*i,b=a+1,s=Math.sin(Math.PI*e)*bend[i];
+  let x=from[a]+(to.p[a]-from[a])*e+s,y=from[b]+(to.p[b]-from[b])*e-s*.6;cur[a]=x;cur[b]=y;
+  const dx=x-px,dy=y-py,q=dx*dx+dy*dy;if(q<1600&&q>0){const l=Math.sqrt(q),m=(1-l/40)**2*17/l;x+=dx*m;y+=dy*m}
+  const f=(e>.5?i<to.r:i<was)?red:ink,u=f==red?z*1.25:z;if(f!=last)c.fillStyle=last=f;c.fillRect(ox+x*k,oy+y*k,u,u)}
+ if(name=="globe"&&t>.6){c.globalAlpha=(t-.6)/.4;c.font="500 14px 'Instrument Sans',system-ui,sans-serif";c.lineWidth=6;c.lineJoin="round";c.strokeStyle=css.getPropertyValue("--paper");c.fillStyle=ink;
+  [[HOME,"Ahmedabad","right",1.13],[DALLAS,"Dallas","left",-1.06]].forEach(([v,s,al,f])=>{const p=spot(v),x=ox+(S/2+R*f)*k,y=oy+p[1]*k+24;c.textAlign=al;c.strokeText(s,x,y);c.fillText(s,x,y)});c.globalAlpha=1}
+ if(t<1)ask()}
+/* Canvas needs plain colours, so read them from a hidden swatch */
+const sw=document.createElement("i");sw.hidden=true;document.body.append(sw);
+function ink(){for(const[a,b]of[["--dot","--red"],["--paper","--bg"]]){sw.style.color=`var(${b})`;cv.style.setProperty(a,getComputedStyle(sw).color)}ask()}
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);if(to)ask()}
+
+const secs=[...document.querySelectorAll("section")],links=[...document.querySelectorAll("nav a")],root=document.documentElement;
+function where(){if(home.hidden)return;const y=innerHeight*(innerWidth>900?.5:.62);let s=secs[0];for(const e of secs)if(e.getBoundingClientRect().top<=y)s=e;
+ if(scrollY>0&&innerHeight+scrollY>=root.scrollHeight-4)s=secs.at(-1);
+ if(s.dataset.art!=name){cv.ariaLabel=s.dataset.alt;links.forEach(a=>a.hash=="#"+(s.dataset.nav||s.id)?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));show(s.dataset.art);ink()}
+ if(root.classList.contains("end")!=(s.id=="hello")){root.classList.toggle("end");ink()}}
+
+/* My One Day: the line nearest the middle of the screen picks the photo */
+const home=$("home"),day=$("one-day"),rows=[...day.querySelectorAll("li")],lines=rows.map(r=>r.firstElementChild),pics=[];let on=-1,homeY=0,jump=false;
+function load(i){const r=rows[i];if(!r||pics[i])return;const m=new Image();m.alt=r.dataset.place;m.src=`photos/${r.dataset.photo}.jpg`;$("frame").append(m);pics[i]=m}
+function pick(i){if(i==on)return;lines[on]?.removeAttribute("aria-current");lines[on=i].setAttribute("aria-current","true");[i,i+1,i-1,i+2].forEach(load);
+ pics.forEach((m,j)=>{m.classList.toggle("on",j==i);m.ariaHidden=j!=i});const d=rows[i].dataset;$("place").textContent=d.place;$("by").textContent="Photo by "+d.by+(d.photo=="kokboru"?", CC BY-SA 4.0":"");$("by").href=d.from}
+function middle(){if(day.hidden)return;const mid=e=>{const q=e.getBoundingClientRect();return(q.top+q.bottom)/2},f=Math.min(1,scrollY/innerHeight*2),y=(mid(rows[0])+scrollY)*(1-f)+innerHeight*(innerWidth>900||innerHeight<521?.5:.7)*f;
+ let best=0;rows.forEach((r,i)=>{if(Math.abs(mid(r)-y)<Math.abs(mid(rows[best])-y))best=i});pick(best)}
+lines.forEach((b,i)=>{b.addEventListener("click",()=>pick(i));b.addEventListener("focus",()=>pick(i));if(matchMedia("(hover:hover)").matches)b.addEventListener("pointermove",()=>pick(i))});
+function route(){const go=location.hash=="#one-day";if(go!=day.hidden)return;if(go)homeY=scrollY;root.classList.toggle("day",go);home.hidden=go;day.hidden=!go;document.title=(go?"My One Day, ":"")+"Sidd Maheshwari";
+ if(go){root.classList.remove("end");scrollTo({top:0,behavior:"instant"});middle()}
+ else{size();const s=jump&&$(location.hash.slice(1));s?s.scrollIntoView({behavior:"instant"}):scrollTo({top:homeY,behavior:"instant"});where();ink()}}
+/* A clicked link goes to its section; the back button goes to where you were */
+addEventListener("click",e=>{jump=!!e.target.closest?.("a[href^='#']")});
+addEventListener("popstate",()=>setTimeout(()=>jump=false,50));
+addEventListener("hashchange",route);route();
+size();where();
+addEventListener("scroll",()=>{where();middle()},{passive:true});addEventListener("resize",middle);
+const sizes=new ResizeObserver(()=>{size();where()});sizes.observe(cv);
+const themes=new MutationObserver(ink);themes.observe(root,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",ink);
+document.fonts?.ready.then(ask);
+if(matchMedia("(hover:hover)").matches){cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;ask()});cv.addEventListener("pointerleave",()=>{mx=my=-999;ask()})}
+}
+</script>
+</body>
+</html>
