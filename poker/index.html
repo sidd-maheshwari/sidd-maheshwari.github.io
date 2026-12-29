@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poker hand odds</title>
+<meta name="description" content="Tap in your cards and see your chance of winning a Texas Hold'em hand, from the first two cards to the river.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poker hand odds">
+<meta property="og:description" content="Tap in your cards and see your chance of winning at every step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c8102e' d='M12 1.5 20.5 12 12 22.5 3.500 12z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Rokkitt:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--room:#4b0a19;--deep:#36060f;--ivory:#fbf3e4;--ink:#1b1210;--red:#c8102e;--mint:#63e2c6;--soft:#f2cfca;--num:Rokkitt,"Roboto Slab",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--room)}
+body{margin:0;background:var(--room);color:var(--ivory);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+svg{display:block;fill:currentColor}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+h1{font:700 24px/1.05 var(--num);white-space:nowrap}
+.start h1{font-size:clamp(42px,9vw,52px);padding-top:18px}
+.tabs{display:flex;background:var(--deep);border-radius:99px;padding:3px}
+.tabs button{min-height:40px;padding:0 15px;white-space:nowrap;border-radius:99px;font-weight:600;font-size:15px;color:var(--soft)}
+.tabs [aria-pressed=true]{background:var(--ivory);color:var(--ink)}
+.play{display:grid;gap:14px;padding-bottom:28px}
+.stage{perspective:900px;padding-top:12px}
+.tbl{container-type:inline-size;position:relative;width:100%;max-width:700px;aspect-ratio:1.3;margin:auto;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.start .tbl{transform:translateY(-4%) rotateX(44deg) scale(1.02)}
+.rail,.felt,.line{position:absolute;border-radius:999px}
+.rail{inset:8% 2% 13%;background:linear-gradient(#6d3d2d,#2f1812);box-shadow:0 12px 0 #1f0f0b,0 26px 40px #0007}
+.felt{inset:12.5% 5.2% 17.5%;background:radial-gradient(ellipse at 50% 30%,#cf2947,#a5182f 60%,#84102a);box-shadow:inset 0 5px 12px #0006}
+.line{inset:22% 13% 27%;border:2px solid #ffffff2e}
+.board,.hand{position:absolute;left:50%;display:flex;transform:translateX(-50%)}
+.board{top:33%;gap:1.4cqw;--w:11.6cqw}
+.hand{bottom:0;gap:1.6cqw;--w:17cqw}
+.card{position:relative;width:var(--w);aspect-ratio:5/7;border-radius:calc(var(--w)*.11);border:2px dashed #ffffff59;background:#0000001f;flex:none}
+.card.on{border:3px solid var(--mint);background:#63e2c633}
+.card.full{border:0;background:linear-gradient(160deg,#fffdf8,#f3e7d2);color:var(--ink);box-shadow:0 3px 8px #0006;animation:deal .28s ease-out}
+.card.full.on{outline:4px solid var(--mint)}
+.card.r{color:var(--red)}
+.card b{position:absolute;left:9%;top:4%;font:700 calc(var(--w)*.5)/1 var(--num);letter-spacing:-.04em}
+.card svg{position:absolute;right:8%;bottom:7%;width:52%}
+@keyframes deal{from{transform:translateY(-26px) rotate(-5deg);opacity:0}}
+.ask{position:absolute;left:18%;right:18%;top:58.5%;text-align:center;font-weight:600;font-size:clamp(14px,3.6cqw,20px);line-height:1.1}
+.seat{position:absolute;display:flex;gap:2px;height:max(46px,9.4cqw);transform:translate(-50%,-50%)}
+.seat button{position:relative;flex:none;height:100%}
+.seat button::after{content:"";position:absolute;inset:0 0 0 -8px}
+.seat .pl{width:max(34px,7cqw);border-radius:5px}
+.seat .pl::after{inset:0 -8px 0 0}
+.seat .pl[aria-pressed=true]{outline:3px solid var(--mint);outline-offset:2px}
+.seat em{display:block;padding:5px 4px;border-radius:6px;background:#0c0707;color:#fff;box-shadow:inset 0 0 0 1px #ffffff8c;font:600 max(13px,2.1cqw)/1.15 Figtree,system-ui,sans-serif}
+.seat i{position:absolute;top:0;width:48%;aspect-ratio:5/7;border-radius:3px;border:2px solid var(--ivory);background:repeating-linear-gradient(45deg,#23404a 0 3px,#326371 3px 6px)}
+.seat i:first-child{left:4%;transform:rotate(-9deg)}.seat i:nth-child(2){left:46%;transform:rotate(9deg)}
+.seat b{position:absolute;left:5%;bottom:0;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fbf3e4 0 36%,#1b1210 37% 42%,#0000 43%),repeating-conic-gradient(#fbf3e4 0 22deg,#1b1210 22deg 45deg);box-shadow:0 3px 0 #0005}
+.seat.known b{display:none}
+.seat.known i{top:8%;height:84%;width:50%;aspect-ratio:auto;transform:none;border:2px dashed var(--mint);background:#0000004d}
+.seat.known i:first-child{left:-1%}.seat.known i:nth-child(2){left:51%}
+.seat.known i.up{display:grid;place-items:center;align-content:center;gap:2px;border:0;background:#fffdf8;color:var(--ink);box-shadow:0 2px 4px #0006;font:700 max(18px,3.7cqw)/.9 var(--num);letter-spacing:-.07em}
+.seat.known i.r{color:var(--red)}.seat i svg{width:68%}
+.seat.out em{background:#e3142b;box-shadow:inset 0 0 0 1px #fff}
+.seat.out .pl{opacity:.42}.seat.out.known .pl{opacity:.6}.seat.out:not(.known) i,.start .fo{display:none}
+.panel{display:grid;gap:14px;align-content:start}
+.intro{display:grid;gap:16px;justify-items:start;max-width:440px}
+.intro p{font-size:19px}
+.go{min-height:52px;padding:0 30px;border-radius:14px;background:var(--mint);color:#07352c;font-weight:600;font-size:18px}
+.plain{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid #ffffff4d;font-weight:600}
+.link{justify-self:start;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;min-height:92px}
+.big{font:700 74px/.8 var(--num);letter-spacing:-.03em;min-width:1.6em;padding-top:8px}
+.big small{font-size:.5em}
+.big span{display:block;font:500 14px/1 Figtree,sans-serif;letter-spacing:0;color:var(--soft);padding-top:12px}
+.busy .big{opacity:.45}
+.read strong{display:block;font:700 24px/1.1 var(--num)}
+.read p{font-size:15px;color:var(--soft);line-height:1.35}
+.bar{position:relative;height:16px;border-radius:8px;background:var(--deep);margin:10px 0 22px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--mint);transition:width .4s}
+.bar #split{background:#3d8f7f}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ivory)}
+.bar span{position:absolute;top:21px;font-size:13px;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+.keys{display:grid;gap:6px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.suits{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+.key{min-height:48px;border-radius:9px;background:var(--ivory);color:var(--ink);font:700 25px/1 var(--num);display:grid;place-items:center;box-shadow:0 3px 0 #d3bfa1}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 #d3bfa1}
+.suits .key{min-height:54px}.suits svg{width:28px}
+.key.r{color:var(--red)}
+.key[aria-pressed=true]{background:var(--mint);box-shadow:0 3px 0 #2da98d}
+.key:disabled{opacity:.28;box-shadow:none}
+.key.undo{background:none;color:var(--ivory);box-shadow:inset 0 0 0 2px #ffffff4d;font:600 15px Figtree,sans-serif}
+.foot{justify-content:space-between}
+.step{display:flex;align-items:center;gap:8px;font-weight:600}
+.step button{width:46px;height:46px;border-radius:50%;background:var(--deep);font-size:24px;line-height:1}
+.step button:disabled{opacity:.4}
+.step output{min-width:6.6em;text-align:center}
+#extra{display:grid;gap:10px}
+#extra p{font-size:14px;color:var(--soft)}
+#saw{padding:0 14px}
+#saw[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#07352c}
+#saw:disabled{opacity:.4}
+.sw{display:flex;align-items:center;gap:9px;min-height:48px;font-weight:600;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:46px;height:28px;margin:0;border-radius:14px;background:var(--deep);box-shadow:inset 0 0 0 2px #ffffff4d;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--ivory);transition:left .2s}
+.sw input:checked{background:var(--mint);box-shadow:none}.sw input:checked::after{left:23px;background:#07352c}
+.mini{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border-radius:9px;background:var(--ivory);color:var(--ink);font:700 21px/1 var(--num)}
+.mini.r{color:var(--red)}.mini svg{width:17px}.mini span{font:500 17px/1 Figtree,sans-serif;color:#6a5750;margin-left:5px}
+.guess label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:18px}
+.guess output{font:700 40px/1 var(--num)}
+.guess input{width:100%;height:44px;accent-color:var(--mint);margin:0}
+.more{display:grid;gap:34px;padding-block:10px 34px}
+h2{font:700 27px/1.1 var(--num);margin-bottom:14px}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;height:190px}
+.moves div{display:grid;grid-template-rows:1fr auto;text-align:center;font-size:14px;gap:6px}
+.moves section{display:flex;flex-direction:column;justify-content:flex-end;background:var(--deep);border-radius:10px 10px 4px 4px;overflow:hidden}
+.moves b{font:700 26px/1.2 var(--num)}
+.moves i{display:block;background:#d8324f;min-height:3px;transition:height .4s}
+.moves .cur i{background:var(--mint)}
+.ends{display:grid;gap:9px}
+.ends div{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3em;gap:10px;align-items:center}
+.ends section{height:18px;border-radius:5px;background:var(--deep);overflow:hidden}
+.ends i{display:block;height:100%;background:var(--ivory)}
+.ends b{font:700 20px/1 var(--num);text-align:end}
+.by{padding-block:4px 26px;font-size:15px;color:var(--soft)}
+.by a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+dialog{width:calc(100% - 32px);max-width:600px;max-height:calc(100% - 32px);padding:0;border:0;border-radius:18px;background:var(--ivory);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1d0409d9}
+dialog>div{display:grid;gap:13px;padding:22px 20px 24px}
+dialog h2{margin:0 0 2px}
+#howX{justify-self:start;margin-top:4px;background:var(--ink);color:var(--ivory);border:0}
+@media(min-width:860px){
+ .play{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:40px;align-items:center}
+ .more{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+ header{padding-block:16px}
+}
+@media(min-width:600px) and (max-width:859px){.tbl{max-width:540px}}
+@media(max-width:599px){.board{gap:1.2cqw;--w:10.6cqw}}
+@media(max-width:420px){header{gap:8px}.tabs button{padding:0 11px}h1{font-size:19px}.start h1{font-size:min(42px,10.6vw)}}
+@media(max-width:370px){.seat{gap:1px}.seat em{padding:5px 3px;font-size:12px}.seat .pl{width:32px}.big{font-size:62px}h1{font-size:17px}.tabs button{padding:0 9px}.foot{gap:6px}.foot .plain{padding:0 11px;font-size:15px}.step{gap:4px}.step output{min-width:5.8em;font-size:15px}.sw{gap:7px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s0" viewBox="0 0 24 24"><path d="M12 1.500C5 8 2 11 2 14.500a4.800 4.800 0 0 0 8.600 2.900C10.400 19.600 9.500 21.300 8 22.500h8c-1.500-1.200-2.400-2.900-2.600-5.100A4.800 4.800 0 0 0 22 14.500C22 11 19 8 12 1.500z"/></symbol>
+<symbol id="s1" viewBox="0 0 24 24"><path d="M12 21.500C5 16 2 12.500 2 8.300a5.200 5.200 0 0 1 10-2 5.200 5.200 0 0 1 10 2c0 4.200-3 7.700-10 13.200z"/></symbol>
+<symbol id="s2" viewBox="0 0 24 24"><path d="M12 1.500 20.500 12 12 22.500 3.500 12z"/></symbol>
+<symbol id="s3" viewBox="0 0 24 24"><circle cx="12" cy="6.700" r="4.900"/><circle cx="6.700" cy="14" r="4.800"/><circle cx="17.300" cy="14" r="4.800"/><path d="M10.500 10h3c-.3 6 .8 10.300 2.800 12.500H7.700c2-2.200 3.100-6.500 2.800-12.500z"/></symbol>
+</svg>
+<main id="app" class="start">
+<div class="wrap">
+<header>
+<h1>Poker hand odds</h1>
+<div class="tabs" id="tabs" hidden><button id="tabMine" aria-pressed="true">My cards</button><button id="tabDrill" aria-pressed="false">Practice</button></div>
+</header>
+<div class="play">
+<div class="stage"><div class="tbl" id="tbl" inert>
+<div class="rail"></div><div class="felt"></div><div class="line"></div>
+<div id="seats"></div>
+<div class="board" id="board"></div>
+<div class="ask" id="ask" aria-live="polite"></div>
+<div class="hand" id="hand"></div>
+</div></div>
+<div class="panel">
+<div class="intro" id="intro">
+<p>Tap in your two cards, then the flop, turn and river. See how often you'd win at every step.</p>
+<div class="row"><button class="go" id="go">Start</button><button class="plain" id="goDrill">Practice guessing</button></div>
+<button class="link" data-how>How the numbers work</button>
+</div>
+<div id="live" hidden class="panel">
+<div id="readout"><div class="read"><div class="big" id="big"></div><div aria-live="polite"><strong id="verdict"></strong><p id="why"></p></div></div>
+<div class="bar" id="bar"><i id="split"></i><i id="fill"></i><u id="avg"></u><span id="avgT">average hand</span></div></div>
+<div id="picker"><div class="keys" id="keys"></div><div class="suits" id="suits"></div></div>
+<div class="guess" id="drill" hidden>
+<div id="ask1"><label for="guess">How often do you win from here? <output id="guessV">50%</output></label><input type="range" id="guess" min="0" max="100" value="50"></div>
+<p id="result" aria-live="polite" style="font-size:19px;margin-bottom:12px"></p>
+<div class="row"><button class="go" id="next">Check my guess</button><span id="stats"></span></div>
+</div>
+<div class="row foot"><div class="step"><button id="less" aria-label="One fewer opponent">−</button><output id="count"></output><button id="plus" aria-label="One more opponent">+</button></div><button class="plain" id="fresh">New hand</button></div>
+<div id="extra"><p>Know an opponent's cards? Tap the cards beside their Fold button to enter them.</p><div class="row foot"><button class="plain" id="saw" aria-pressed="false">Saw a folded card</button><label class="sw"><input type="checkbox" role="switch" id="real">Realistic players</label></div><div class="row" id="seen"></div>
+<p>Realistic players keep their best third of starting hands and fold the rest. When this is off, everyone could hold anything.</p></div>
+<button class="link" data-how>How the numbers work</button>
+</div>
+</div>
+</div>
+<div class="more" id="more" hidden>
+<section><h2>How your chance has moved</h2><div class="moves" id="moves"></div></section>
+<section><h2 id="endsT">Hands you could finish with</h2><div class="ends" id="ends"></div></section>
+</div>
+</div>
+<footer class="wrap by"><a href="https://sidd-maheshwari.github.io/">Made by Sidd Maheshwari</a></footer>
+<dialog id="how" aria-labelledby="howT"><div>
+<h2 id="howT">How the numbers work</h2>
+<p>Opponents you know nothing about are treated as holding any two unseen cards. If you know someone's cards, tap them on the table and enter them. Those are used exactly.</p>
+<p>Tap Fold next to a player when they're out. Your chance changes because there's one fewer hand to beat.</p>
+<p>Folded cards don't move the odds by themselves. You never saw them, so they're as unknown as the rest of the deck. If you do see one, add it with "Saw a folded card" and it's taken out.</p>
+<p>"Realistic players" adds what a fold tells you. Anyone who folds before the flop had a weaker hand, and anyone who sees the flop kept one of their best. The one-third line is an assumption, and loose tables keep far more hands.</p>
+<p>Every possible deal is counted when you know all the cards still in play. With "Realistic players" off, that's also true from the flop on with one unknown opponent. Otherwise 300,000 random deals are played out, which usually lands within 0.2 points. Starting hands are ranked against one random hand.</p>
+<button class="plain" id="howX">Close</button>
+</div></dialog>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* Odds engine. A card is rank*4+suit, with rank 0 = two and 12 = ace. */
+const PC=new Uint8Array(8192),ST=new Uint8Array(8192);
+for(let m=0;m<8192;m++){let c=0;for(let b=m;b;b&=b-1)c++;PC[m]=c;for(let h=12;h>3;h--)if((m>>(h-4)&31)==31){ST[m]=h+1;break}if(!ST[m]&&(m&4111)==4111)ST[m]=4}
+const topn=(m,n)=>{while(PC[m]>n)m&=m-1;return m},T=26,A=13;
+/* Turns 5 to 7 cards into one number: the bigger number is the better hand. */
+function score(c,n){let a=0,p=0,t=0,q=0,s=[0,0,0,0];
+ for(let i=0;i<n;i++){const b=1<<(c[i]>>2);s[c[i]&3]|=b;q|=t&b;t|=p&b;p|=a&b;a|=b}
+ let f=0;for(let i=0;i<4;i++)if(PC[s[i]]>4)f=s[i];
+ if(f&&ST[f])return 8<<T|ST[f]<<A;
+ if(q)return 7<<T|q<<A|topn(a&~q,1);
+ if(t){const h=topn(t,1),r=p&~h;if(r)return 6<<T|h<<A|topn(r,1)}
+ if(f)return 5<<T|topn(f,5)<<A;
+ if(ST[a])return 4<<T|ST[a]<<A;
+ if(t)return 3<<T|t<<A|topn(a&~t,2);
+ if(p){const h=topn(p,2);return PC[h]>1?2<<T|h<<A|topn(a&~h,1):1<<T|h<<A|topn(a&~h,3)}
+ return topn(a,5)<<A}
+const unseen=k=>{const u=new Set(k),d=[];for(let i=0;i<52;i++)if(!u.has(i))d.push(i);return d};
+/* Ties with the known hands, or -1 when one of them beats mine. */
+function versus(known,m){let t=0;for(const h of known){const v=score(h,7);if(v>m)return -1;if(v==m)t++}return t}
+/* Counts every deal when that is quick, otherwise plays out random deals. n is the number of unknown hands. */
+function* run(hole,board,n,dead=[],known=[],deals=300000){
+ const d=unseen([...hole,...board,...dead,...known.flat()]),L=d.length,k=5-board.length,o=2+board.length,seven=h=>[...h,...board,0,0,0,0,0].slice(0,7);
+ const me=seven(hole),op=seven([0,0]),ks=known.map(seven),all=[me,op,...ks],x=[],put=(i,c)=>{x[i]=c;for(const h of all)h[o+i]=c};
+ const r={win:0,tie:0,share:0,cats:new Array(9).fill(0),total:0,exact:n==0&&ks.length>0||n==1&&k<3};
+ const add=(eq,c=1)=>{if(eq==1)r.win+=c;else r.tie+=c;r.share+=c/eq};
+ if(r.exact){
+  const each=()=>{const m=score(me,7),t=versus(ks,m);
+   if(!n){r.cats[m>>T]++;r.total++;if(t>=0)add(1+t);return}
+   const live=d.filter(c=>!x.includes(c)),M=live.length,pairs=M*(M-1)/2;r.cats[m>>T]+=pairs;r.total+=pairs;if(t<0)return;
+   for(let i=0;i<M;i++){op[0]=live[i];for(let j=i+1;j<M;j++){op[1]=live[j];const v=score(op,7);if(v<=m)add(1+t+(v==m))}}};
+  const rest=(i,from)=>{if(i==k)return each();for(let j=from;j<L;j++){put(i,d[j]);rest(i+1,j+1)}};
+  if(k<2)rest(0,0);else for(let i=0;i<L;i++)for(let j=i+1;j<L;j++){put(0,d[i]);put(1,d[j]);rest(2,j+1);yield r}
+  yield r;return}
+ const need=k+2*n;
+ while(r.total<deals){for(let z=0;z<2000;z++){
+  for(let i=0;i<need;i++){const j=i+(Math.random()*(L-i)|0),t=d[i];d[i]=d[j];d[j]=t}
+  for(let i=0;i<k;i++)put(i,d[i]);
+  const m=score(me,7);r.cats[m>>T]++;let t=versus(ks,m);
+  for(let i=0;i<n&&t>=0;i++){op[0]=d[k+2*i];op[1]=d[k+2*i+1];const v=score(op,7);if(v>m)t=-1;else if(v==m)t++}
+  if(t>=0)add(1+t);r.total++}
+  yield r}}
+/* Share of the hands one opponent could hold that you beat right now. */
+function beats(hole,board,dead=[],kept=false){const d=unseen([...hole,...board,...dead]),n=2+board.length,m=score([...hole,...board],n),op=[0,0,...board];let w=0,t=0;
+ for(let i=0;i<d.length;i++){op[0]=d[i];for(let j=i+1;j<d.length;j++){if(kept&&!keeps(d[i],d[j]))continue;op[1]=d[j];t++;if(m>score(op,n))w++}}return w/t}
+
+const ORDER="AA KK QQ JJ TT 99 88 AKs 77 AQs AJs AKo ATs AQo AJo KQs 66 A9s ATo KJs A8s KTs KQo A7s A9o KJo 55 QJs K9s A6s A5s A8o KTo QTs A4s A7o K8s A3s QJo K9o A5o Q9s A6o K7s JTs A2s QTo 44 A4o K6s K8o Q8s A3o K5s J9s Q9o JTo K7o A2o K4s Q7s K6o K3s T9s J8s Q6s 33 Q8o K2s K5o J9o Q5s T8s K4o J7s Q7o Q4s J8o T9o K3o Q6o Q3s 98s T7s J6s K2o 22 Q5o Q2s J5s T8o J7o Q4o 97s J4s T6s J3s Q3o 98o T7o 87s J6o 96s J2s Q2o J5o T5s T4s J4o 97o T6o 86s T3s 95s 76s J3o 87o T2s 85s 96o J2o T5o 94s 75s T4o 93s 86o 65s 95o 84s T3o 92s 76o 74s T2o 54s 85o 64s 83s 94o 75o 82s 73s 65o 93o 53s 63s 84o 92o 43s 74o 72s 64o 54o 52s 62s 83o 82o 42s 73o 53o 63o 32s 43o 72o 52o 62o 42o 32o".split(" ");
+const NM="two three four five six seven eight nine ten jack queen king ace".split(" "),SU=["spade","heart","diamond","club"],R1="23456789TJQKA";
+const face=r=>r==8?"10":R1[r],plural=r=>r==4?"sixes":NM[r]+"s",cap=t=>t[0].toUpperCase()+t.slice(1),hi=m=>31-Math.clz32(m);
+const cardName=c=>cap(NM[c>>2])+" of "+SU[c&3]+"s";
+const CATS=["High card","Pair","Two pair","Three of a kind","Straight","Flush","Full house","Four of a kind","Straight flush"];
+function handName(v){const k=v>>T,a=v>>A&8191,b=v&8191,h=hi(a);
+ return [()=>cap(NM[h])+" high",()=>"Pair of "+plural(h),()=>"Two pair, "+plural(h)+" and "+plural(hi(a&~(1<<h))),()=>"Three "+plural(h),()=>"Straight, "+NM[a-1]+" high",()=>"Flush, "+NM[h]+" high",()=>"Full house, "+plural(h)+" over "+plural(hi(b)),()=>"Four "+plural(h),()=>a==13?"Royal flush":"Straight flush, "+NM[a-1]+" high"][k]()}
+const withA=t=>(/^(Pair|Str|Fl|Full|Roy)/.test(t)?"a ":"")+t[0].toLowerCase()+t.slice(1);
+function startRank([x,y]){const a=Math.max(x>>2,y>>2),b=Math.min(x>>2,y>>2),suited=(x&3)==(y&3),i=ORDER.indexOf(R1[a]+R1[b]+(a==b?"":suited?"s":"o"));
+ let under=0;for(const h of ORDER.slice(i+1))under+=h.length==2?6:h[2]=="s"?4:12;
+ return{pos:i+1,under:under/1326,name:a==b?"Pocket "+plural(a):cap(NM[a])+" and "+NM[b]+(suited?", same suit":", different suits")}}
+/* Realistic players keep the best third of starting hands and fold the rest. */
+const KEEP=new Set();{let n=0;for(const h of ORDER){if(n>=1326/3)break;KEEP.add(h);n+=h.length==2?6:h[2]=="s"?4:12}}
+const keeps=(x,y)=>{const a=Math.max(x>>2,y>>2),b=Math.min(x>>2,y>>2);return KEEP.has(R1[a]+R1[b]+(a==b?"":(x&3)==(y&3)?"s":"o"))};
+/* fold holds one entry per folded player: 0 if they folded before the flop, 1 if later. */
+function* runReal(hole,board,n,fold,dead,known=[],deals=300000){
+ const d=unseen([...hole,...board,...dead,...known.flat()]),L=d.length,k=5-board.length,weak=[],strong=[],any=[];
+ for(let i=0;i<L;i++)for(let j=i+1;j<L;j++){const v=d[i]|d[j]<<6;any.push(v);(keeps(d[i],d[j])?strong:weak).push(v)}
+ const hands=[...Array(n).fill(board.length?strong:any),...fold.map(f=>f?strong:weak)],used=new Uint8Array(52),got=new Uint8Array(24);
+ const seven=h=>[...h,...board,0,0,0,0,0].slice(0,7),me=seven(hole),op=seven([0,0]),ks=known.map(seven),all=[me,op,...ks],o=2+board.length,r={win:0,tie:0,share:0,cats:new Array(9).fill(0),total:0,exact:false};
+ while(r.total<deals){for(let z=0;z<4000;z++){let g=0,ok=true;
+  for(const l of hands){const v=l[Math.random()*l.length|0],x=v&63,y=v>>6;if(used[x]||used[y]){ok=false;break}used[x]=used[y]=1;got[g++]=x;got[g++]=y}
+  if(ok){for(let i=0;i<k;i++){let c;do c=d[Math.random()*L|0];while(used[c]);used[c]=1;got[g++]=c;for(const h of all)h[o+i]=c}
+   const m=score(me,7);r.cats[m>>T]++;let t=versus(ks,m);
+   for(let i=0;i<n&&t>=0;i++){op[0]=got[2*i];op[1]=got[2*i+1];const v=score(op,7);if(v>m)t=-1;else if(v==m)t++}
+   if(t>=0){if(t)r.tie++;else r.win++;r.share+=1/(1+t)}r.total++}
+  while(g)used[got[--g]]=0}
+  yield r}}
+const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const pct=(p,sure=true)=>p>=1&&sure?"100":p>.995?">99":p<=0&&sure?"0":p<.005?"<1":""+Math.round(p*100);
+
+/* State */
+const STREET=["Before flop","Flop","Turn","River"],LEN=[2,5,6,7],SAMPLE=[40,21,42,27,1,null,null];
+const blank=()=>[null,null,null,null,null,null,null];
+let s={on:false,mode:"mine",n:5,out:[],when:{},seen:[],seeing:false,opp:{},who:null,real:false,cards:blank(),at:[],edit:null,pr:null,ps:null,deck:[],stage:0,guess:50,locked:false,keep:null},stats={n:0,off:0};
+try{const v=JSON.parse(localStorage.getItem("hand-odds")||"{}");if(v.n>0&&v.n<9)s.n=v.n;if(v.stats?.n>=0)stats=v.stats;s.real=v.real===true}catch{}
+const save=()=>{try{localStorage.setItem("hand-odds",JSON.stringify({n:s.n,stats,real:s.real}))}catch{}};
+const alive=()=>s.n-s.out.length;
+const street=()=>{if(!s.on)return -1;let k=-1;LEN.forEach((l,i)=>{if(s.cards.slice(0,l).every(c=>c!=null))k=i});return k};
+const active=()=>s.mode=="drill"?-1:s.who!=null?8:s.seeing?7:s.edit??s.cards.indexOf(null);
+/* Who is in, whose cards are known, who folded and when, and which cards are gone. */
+function table(){const k=[],f=[],seen=[...s.seen];
+ for(let i=0;i<s.n;i++){const h=s.opp[i]?.length>1?s.opp[i]:null;if(!s.out.includes(i)){if(h)k.push([...h])}else if(h)seen.push(...h);else f.push(s.when[i]>0?1:0)}
+ return{n:alive(),k,f:f.sort(),seen,real:s.real&&s.mode=="mine"}}
+const keyOf=k=>{const a=s.at[k];return[s.cards.slice(0,LEN[k]),a.n,a.seen,a.k,a.real?"r"+a.f:""].join("|")};
+
+/* Work in short slices so taps stay quick */
+const done=new Map();let gen=null,genKey="",last=null,timer=0;
+function want(){const c=street();if(c<0)return null;for(const k of [c,0,1,2,3])if(k<=c&&!done.has(keyOf(k)))return k;return null}
+function tick(){timer=0;const k=want();if(k==null){gen=null;genKey="";return}
+ const key=keyOf(k);if(key!=genKey){genKey=key;const h=s.cards.slice(0,2),b=s.cards.slice(2,LEN[k]),a=s.at[k],u=a.n-a.k.length;gen=a.real&&(u||a.f.length)?runReal(h,b,u,a.f,a.seen,a.k):run(h,b,u,a.seen,a.k)}
+ const t=performance.now();let v;do{v=gen.next();if(v.value)last=v.value}while(!v.done&&performance.now()-t<14);
+ if(v.done){if(done.size>300)done.clear();done.set(key,last);genKey="";paint()}
+ timer=setTimeout(tick,0)}
+function sync(){const k=street();if(k>=0&&!(s.mode=="drill"&&s.locked)){s.at[k]=table();
+  /* A card since moved into my hand or the board can't also be someone else's in an earlier round. */
+  for(let j=0;j<k;j++)if([...s.at[j].seen,...s.at[j].k.flat()].some(c=>s.cards.includes(c)))s.at[j]=table()}
+ paint();if(!timer)timer=setTimeout(tick,0)}
+
+/* Fixed parts of the screen */
+const slot=i=>`<button class="card" data-i="${i}"></button>`;
+$("hand").innerHTML=[0,1].map(slot).join("");$("board").innerHTML=[2,3,4,5,6].map(slot).join("");
+$("seats").innerHTML='<div class="seat"><button class="fo"><em>Fold</em></button><button class="pl"><i></i><i></i><b></b></button></div>'.repeat(8);
+$("keys").innerHTML=[12,11,10,9,8,7,6,5,4,3,2,1,0].map(r=>`<button class="key" data-r="${r}" aria-label="${NM[r]}">${face(r)}</button>`).join("")+`<button class="key undo" id="undo">Undo</button>`;
+$("suits").innerHTML=[0,1,2,3].map(x=>`<button class="key${x==1||x==2?" r":""}" data-s="${x}" aria-label="${SU[x]}s"><svg viewBox="0 0 24 24"><use href="#s${x}"/></svg></button>`).join("");
+$("moves").innerHTML=STREET.map(n=>`<div><section><b></b><i></i></section><span>${n}</span></div>`).join("");
+const slots=[...document.querySelectorAll(".card")].sort((a,b)=>a.dataset.i-b.dataset.i),seats=[...document.querySelectorAll(".seat")];
+
+function paint(){
+ const st=street(),act=active(),drill=s.mode=="drill",show=s.on?s.cards:SAMPLE;
+ $("app").classList.toggle("start",!s.on);$("tbl").inert=!s.on;$("intro").hidden=s.on;$("live").hidden=$("tabs").hidden=!s.on;
+ $("tabMine").ariaPressed=!drill;$("tabDrill").ariaPressed=drill;
+ slots.forEach((el,i)=>{const c=show[i],v=c==null?"":""+c;
+  if(el.dataset.c!==v){el.dataset.c=v;el.innerHTML=c==null?"":`<b>${face(c>>2)}</b><svg viewBox="0 0 24 24"><use href="#s${c&3}"/></svg>`}
+  el.className="card"+(c==null?"":" full"+((c&3)==1||(c&3)==2?" r":""))+(s.on&&i==act?" on":"");
+  el.ariaLabel=c==null?"Empty card":cardName(c)+(drill?"":", tap to change");el.disabled=drill||c==null});
+ seats.forEach((el,i)=>{el.hidden=i>=s.n;const g=(90+360*(i+1)/(s.n+1))*Math.PI/180,p=v=>Math.sign(v)*Math.abs(v)**.7,x=s.n==8&&(i==3||i==4)?i*34-69:50+43*p(Math.cos(g));
+  el.style.left=`clamp(36px,${x}%,calc(100% - 36px))`;el.style.top=48+38*p(Math.sin(g))+"%";
+  const o=s.out.includes(i),h=s.opp[i]??[],[fo,pl]=el.children;el.classList.toggle("out",o);el.classList.toggle("known",s.who==i||h.length>0);
+  fo.ariaLabel=`Opponent ${i+1} folded`;fo.ariaPressed=o;fo.disabled=drill&&(s.locked||!o&&alive()<2);
+  pl.ariaLabel=h.length>1?`Opponent ${i+1}: ${cardName(h[0])}, ${cardName(h[1])}. Tap to change`:`Enter opponent ${i+1}'s cards`;pl.ariaPressed=s.who==i;pl.disabled=drill;
+  [0,1].forEach(j=>{const c=h[j],e=pl.children[j],v=c==null?"":""+c;if((e.dataset.c??"")!==v){e.dataset.c=v;e.className=c==null?"":"up"+((c&3)==1||(c&3)==2?" r":"");e.innerHTML=c==null?"":`${face(c>>2)}<svg viewBox="0 0 24 24"><use href="#s${c&3}"/></svg>`}})});
+ $("ask").textContent=!s.on?"":drill?STREET[st]:s.pr!=null?cap(NM[s.pr])+" of which suit?":s.ps!=null?"Which "+SU[s.ps]+"?":s.who!=null?`Opponent's ${s.opp[s.who]?.length?"second":"first"} card`:s.seeing?"Which folded card did you see?":s.edit!=null?"Pick the new card":["Your first card","Your second card","Flop, card 1 of 3","Flop, card 2 of 3","Flop, card 3 of 3","Turn card","River card"][act]??"All cards are in";
+ if(!s.on)return;
+ const taken=new Set([...s.cards.filter((c,i)=>c!=null&&i!=s.edit),...s.seen,...Object.values(s.opp).flat()]),full=act<0;
+ for(const b of $("keys").querySelectorAll("[data-r]")){const r=+b.dataset.r;b.ariaPressed=s.pr==r;b.disabled=full||(s.ps!=null?taken.has(r*4+s.ps):[0,1,2,3].every(x=>taken.has(r*4+x)))}
+ for(const b of $("suits").children){const x=+b.dataset.s;b.ariaPressed=s.ps==x;b.disabled=full||s.pr!=null&&taken.has(s.pr*4+x)}
+ $("undo").disabled=s.pr==null&&s.ps==null&&s.edit==null&&s.who==null&&!s.seeing&&s.cards[0]==null;
+ $("picker").hidden=drill;$("drill").hidden=!drill;
+ $("extra").hidden=drill;$("real").checked=s.real;$("saw").ariaPressed=s.seeing;$("saw").disabled=s.seen.length>7;
+ const sk=s.seen.join();if($("seen").dataset.c!==sk){$("seen").dataset.c=sk;$("seen").hidden=!sk;$("seen").innerHTML=s.seen.map((c,i)=>`<button class="mini${(c&3)==1||(c&3)==2?" r":""}" data-i="${i}" aria-label="Remove ${cardName(c)}">${face(c>>2)}<svg viewBox="0 0 24 24"><use href="#s${c&3}"/></svg><span>×</span></button>`).join("")+"<span>out of the deck</span>"}
+ const a=alive();$("count").textContent=a+(a==1?" opponent":" opponents");$("less").disabled=s.n<2||drill&&s.locked;$("plus").disabled=s.n>7||drill&&s.locked;
+
+ const res=st<0?null:done.get(keyOf(st)),open=!drill||s.locked;
+ $("readout").hidden=!open;$("live").classList.toggle("busy",st>=0&&!res);
+ if(st<0){$("big").textContent="";$("verdict").textContent="Pick your two cards";$("why").textContent="Tap a rank, then a suit. Your odds appear after the second card.";$("bar").hidden=true}
+ else if(res){
+  const now=s.at[st],n=now.n,u=n-now.k.length,shown=n&&!u,over=shown&&st==3,w=res.win/res.total,q=res.share/res.total,tie=res.tie/res.total,fair=1/(n+1),odds=q>=1?99:q/(1-q)*n;
+  const hole=s.cards.slice(0,2),board=s.cards.slice(2,LEN[st]),gone=[...now.seen,...now.k.flat()];
+  const mine=st?score(s.cards.slice(0,LEN[st]),LEN[st]):0,safe=!n||over||res.exact||w==1&&(mine==(8<<T|13<<A)||st==3&&beats(hole,board,gone)==1);
+  $("bar").hidden=!n;$("big").innerHTML=pct(w,safe).replace("<","&lt;").replace(">","&gt;")+"<small>%</small><span>chance to win</span>";
+  $("verdict").textContent=!n||over&&w?"You win the pot":over?tie?"Split pot":"You lose":shown?odds>=4?"Far ahead":odds>=1.3?"Ahead":odds>=.77?"About even":odds>=.25?"Behind":"Far behind":odds>=4?"Very strong":odds>=1.8?"Strong":odds>=1.15?"Above average":odds>=.87?"About average":odds>=.5?"Below average":"Weak";
+  let t;
+  if(st==0){const r=startRank(hole);t=`${r.name}. `+(r.pos==1?"The best starting hand there is.":r.pos==169?"The weakest starting hand there is.":`${ord(r.pos)} best of 169 starting hands, better than ${Math.min(99,Math.round(100*r.under))}% of deals.`)}
+  else{const top=Math.max(-1,...now.k.map(h=>score([...h,...board],LEN[st]))),name=handName(mine),best=top<0?"":handName(top);
+   t=name+". "+(top>mine?`An opponent ${st<3?"is ahead":"wins"} with ${best==name?"the same hand and a better side card":withA(best)}.`:top==mine?"An opponent has exactly the same.":u?`${st<3?"Right now it":"It"} beats ${pct(beats(hole,board,gone,now.real))}% of the hands ${now.real?"a realistic player would have kept":now.k.length?"an unknown opponent could hold":"any one opponent could hold"}.`:st<3?"You're ahead right now.":"It beats everyone still in.")}
+  if(!n)t="Everyone else has folded.";else if(tie>=.01&&!over)t+=` Splits the pot ${pct(tie,res.exact)}% of the time.`;
+  $("why").textContent=t;$("fill").style.width=100*w+"%";$("split").style.width=100*q+"%";$("avg").style.left=100*fair+"%";$("avgT").style.left=`max(58px,${100*fair}%)`;$("avgT").textContent=`${shown?"even share":"average hand"}, ${Math.round(100*fair)}%`;
+ }
+ $("more").hidden=st<0||drill&&st==0&&!s.locked;
+ [...$("moves").children].forEach((el,k)=>{const r=k<=st&&(k<st||open)?done.get(keyOf(k)):null,p=r?r.win/r.total:0;el.className=k==st?"cur":"";
+  el.querySelector("b").textContent=r?pct(p,r.exact||!s.at[k].n)+"%":"";el.querySelector("i").style.height=r?p*78+"%":"0";el.querySelector("i").hidden=!r});
+ const seen=open?res:st>0?done.get(keyOf(st-1)):null;
+ $("endsT").textContent=st==3&&open?"The hand you finished with":"Hands you could finish with";
+ if(seen)$("ends").innerHTML=seen.cats.map((c,i)=>[c/seen.total,i]).filter(x=>x[0]>=.005).sort((x,y)=>y[0]-x[0]).map(([p,i])=>`<div><span>${CATS[i]}</span><section><i style="width:${100*p}%"></i></section><b>${Math.round(100*p)}%</b></div>`).join("");
+ if(drill){
+  $("ask1").hidden=s.locked;$("guess").value=s.guess;$("guessV").textContent=s.guess+"%";$("next").disabled=!res&&!s.locked;
+  $("next").textContent=!s.locked?"Check my guess":st==3?"Next hand":"Deal the "+STREET[st+1].toLowerCase();
+  if(s.locked&&res){const x=Math.round(100*res.win/res.total),g=Math.abs(x-s.guess);$("result").textContent=`You said ${s.guess}%. ${g==0?"Exactly right.":`It's ${x}%, so you were ${g} ${g==1?"point":"points"} off.`}`}else $("result").textContent="";
+  $("stats").textContent=stats.n?`${stats.n} ${stats.n==1?"guess":"guesses"}, ${(stats.off/stats.n).toFixed(1)} points off on average`:"";
+ }}
+
+/* Actions */
+/* Moves the picker somewhere else and forgets a half-entered opponent. */
+function aim(o={}){if(s.opp[s.who]?.length<2)delete s.opp[s.who];s.edit=s.who=s.pr=s.ps=null;s.seeing=false;Object.assign(s,o)}
+function place(){if(s.pr==null||s.ps==null)return sync();const i=active(),c=s.pr*4+s.ps;if(i<0)return;if(i==8){(s.opp[s.who]??=[]).push(c);if(s.opp[s.who].length>1)s.who=null}else if(i==7){s.seen.push(c);s.seeing=false}else{s.cards[i]=c;s.edit=null}s.pr=s.ps=null;sync()}
+function rank(r){if(active()<0)return;s.pr=s.pr==r?null:r;place()}
+function suit(x){if(active()<0)return;s.ps=s.ps==x?null:x;place()}
+function undo(){if(s.pr!=null||s.ps!=null)s.pr=s.ps=null;else if(s.opp[s.who]?.length)s.opp[s.who].pop();else if(s.who!=null||s.seeing||s.edit!=null)aim();else{let i=6;while(i>=0&&s.cards[i]==null)i--;if(i>=0)s.cards[i]=null}sync()}
+function fresh(){aim();s.out=[];s.when={};s.seen=[];s.opp={};s.at=[];s.cards=blank();if(s.mode=="drill"){const d=unseen([]);for(let i=0;i<7;i++){const j=i+(Math.random()*(52-i)|0);[d[i],d[j]]=[d[j],d[i]]}s.deck=d.slice(0,7);s.stage=0;s.locked=false;s.guess=50;deal()}sync()}
+function deal(){s.cards=s.deck.map((c,i)=>i<LEN[s.stage]?c:null)}
+function mode(m){if(s.on&&m==s.mode)return;aim();if(s.on&&s.mode=="mine")s.keep={cards:s.cards,at:s.at,out:s.out,when:s.when,seen:s.seen,opp:s.opp};s.on=true;s.mode=m;fresh();if(m=="mine"&&s.keep){Object.assign(s,s.keep);s.keep=null;sync()}}
+$("go").onclick=$("tabMine").onclick=()=>mode("mine");$("goDrill").onclick=$("tabDrill").onclick=()=>mode("drill");
+$("keys").onclick=e=>{const b=e.target.closest("button");if(!b)return;b.id=="undo"?undo():rank(+b.dataset.r)};
+$("suits").onclick=e=>{const b=e.target.closest("button");if(b)suit(+b.dataset.s)};
+slots.forEach((el,i)=>el.onclick=()=>{if(s.mode=="mine"&&s.cards[i]!=null){aim({edit:s.edit==i?null:i});sync()}});
+seats.forEach((el,i)=>{const[fo,pl]=el.children;
+ fo.onclick=()=>{if(s.mode=="drill"&&s.locked)return;if(s.out.includes(i)){s.out=s.out.filter(x=>x!=i);delete s.when[i]}else if(alive()>1||s.mode=="mine"){s.out.push(i);s.when[i]=Math.max(0,street())}sync()};
+ pl.onclick=()=>{const w=s.who==i?null:i;aim({who:w});if(w!=null)delete s.opp[i];sync()}});
+for(const b of document.querySelectorAll("[data-how]"))b.onclick=()=>$("how").showModal();
+$("howX").onclick=()=>$("how").close();$("how").onclick=e=>{if(e.target==$("how"))$("how").close()};
+$("saw").onclick=()=>{aim({seeing:!s.seeing});sync()};
+$("seen").onclick=e=>{const b=e.target.closest("button");if(b){s.seen=s.seen.filter((_,i)=>i!=b.dataset.i);sync()}};
+$("real").onchange=e=>{s.real=e.target.checked;for(const a of s.at)if(a)a.real=s.real;save();sync()};
+const size=d=>{s.n=Math.min(8,Math.max(1,s.n+d));s.out=s.out.filter(x=>x<s.n);if(s.who>=s.n)aim();delete s.opp[s.n];if(alive()<1)s.out=[];save();sync()};
+$("less").onclick=()=>size(-1);$("plus").onclick=()=>size(1);$("fresh").onclick=fresh;
+$("guess").oninput=e=>{s.guess=+e.target.value;$("guessV").textContent=s.guess+"%"};
+$("next").onclick=()=>{const st=street(),r=done.get(keyOf(st));if(!s.locked){if(!r)return;s.locked=true;stats.n++;stats.off+=Math.abs(Math.round(100*r.win/r.total)-s.guess);save();sync()}
+ else if(st==3)fresh();else{s.stage=st+1;s.locked=false;deal();sync()}};
+addEventListener("keydown",e=>{if(!s.on||s.mode!="mine"||$("how").open||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase(),r="23456789tjqka".indexOf(k=="0"?"t":k),x="shdc".indexOf(k);
+ if(k=="backspace"){e.preventDefault();undo()}else if(k.length==1&&r>=0)rank(r);else if(k.length==1&&x>=0)suit(x)});
+const boot=d=>{if(d?.cards){s={...s,...d};for(const a of [...s.at,...s.keep?.at??[]])if(a)a.k??=[]}sync()};
+window.claude?.hot?.snapshot?.(()=>s);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
