@@ -119,25 +119,7 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
 <h2>My story</h2>
 <p class="lead">I grew up in Ahmedabad, India.</p>
 <p>Every summer, my dad would switch my cartoons to the stock market news. I resented that channel, until one day the red and green bars began to tell me stories.</p>
-<p>In my last year of school I was elected student council president. During the pandemic I started Teenocracy, an online community where teens shared their journeys and learned from each other.</p>
-</section>
-
-<section id="tcu" data-nav="story" data-art="frog" data-alt="A dotted drawing of a horned frog wearing a red bandana">
-<h2>Fort Worth</h2>
-<p class="lead">At 17, I moved across the world to Texas Christian University on a full-tuition scholarship.</p>
-<p>I missed my mom's cooking, and playing cricket in the garden with my younger brother. I also became a Horned Frog. I joined Frog Aides, helped run the Indian Cultural Association, and graduated magna cum laude in 2025.</p>
-</section>
-
-<section id="treasurer" data-nav="story" data-art="pin" data-alt="A dotted drawing of a red campaign button that says Sidd for Treasurer">
-<h2>I ran for treasurer</h2>
-<p class="lead">In 2024 I ran for Student Body Treasurer at TCU. My poster asked, "What will this guy change?"</p>
-<dl>
-<div><dt>Transparency</dt><dd>You know where every penny of your student fee goes.</dd></div>
-<div><dt>Efficiency</dt><dd>This year's money goes to this year's students.</dd></div>
-<div><dt>Value for your money</dt><dd>Traditions like the fall concert get full support.</dd></div>
-<div><dt>Companionship</dt><dd>I show up as a fellow Frog first.</dd></div>
-</dl>
-<p style="margin-top:22px">I finished second. One line from that poster is still something I believe.</p>
+<p>I went to Texas Christian University, where I ran for Student Body Treasurer in 2024 and finished second.</p>
 </section>
 
 <section id="dallas" data-nav="story" data-art="dallas" data-alt="A dotted drawing of the Dallas skyline with Reunion Tower in red">
@@ -155,7 +137,7 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
 <div><dt>Plans get dangerous when you stop reflecting.</dt><dd>I once chased goals so hard I forgot to ask if they'd make me happy.</dd></div>
 <div><dt>Learn something new every week.</dt><dd>My dad would always ask, "So, what did you learn this week? Tell me something new."</dd></div>
 <div><dt>Money is for independence, not for things.</dt><dd>That's what drew me to finance in the first place.</dd></div>
-<div><dt>Learn to work with AI, not against it.</dt><dd>I argued this in a college paper in 2021, a year before ChatGPT.</dd></div>
+<div><dt>Learn to work with AI, not against it.</dt><dd>I wrote this in 2021, a year before ChatGPT.</dd></div>
 </dl>
 </section>
 
@@ -163,7 +145,7 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
 <h2>What I'm into</h2>
 <p><strong>Sport.</strong> Cricket (India, always), tennis and lifting. Still chasing a 225 bench.</p>
 <p><strong>Poker.</strong> It's how <a href="https://sidd-maheshwari.github.io/poker/">the odds app</a> started.</p>
-<p><strong>Meditation.</strong> When I told my mom one of my college classes began with it, she said, "So I'm paying for you to sit in silence?"</p>
+<p><strong>Meditation.</strong> My mom once asked me, "So I'm paying for you to sit in silence?"</p>
 <p><strong>Coffee.</strong> More than I'd admit, though I still miss the full-milk kind back home.</p>
 <p><strong>Music.</strong> My Spotify is coming here soon.</p>
 <p><strong>One day.</strong> I keep a list of things I want to do in this life, like a wrestling camp in Dagestan.</p>
@@ -240,21 +222,6 @@ const ART={
    if(r<2)card(x0+28,y-H-1,x0+T*(3-r)-28,y-H-1,.32)}
   box(g,14,316,332,5,3,.28)},
   red(g){poly(g,[[170,54],[213,138],[233,127],[190,43]],.85)}},
- frog:{n:.09,ink(g){turn(g,176,176,.32,()=>{g.lineCap=g.lineJoin="round";
-  for(const s of[-1,1])for(const[a,b,c,d,e,f]of[[44,-26,92,-44,106,-86],[46,66,100,74,96,122]]){g.globalAlpha=.6;g.lineWidth=18;g.beginPath();g.moveTo(a*s,b);g.lineTo(c*s,d);g.lineTo(e*s,f);g.stroke();g.globalAlpha=.9;g.lineWidth=4;for(const t of[-11,0,11]){g.beginPath();g.moveTo(e*s,f);g.lineTo(e*s+t,f+(f<0?-22:22));g.stroke()}}
-  g.globalAlpha=1;poly(g,[[-26,92],[26,92],[7,146],[0,176],[-7,146]],.6);
-  for(let a=0;a<6.28;a+=.196){const x=Math.cos(a),y=Math.sin(a);poly(g,[[66*x-7*y,22+84*y+7*x],[82*x,22+101*y],[66*x+7*y,22+84*y-7*x]],.8,0)}
-  cut(g,()=>{g.beginPath();g.ellipse(0,22,67,86,0,0,7);g.fill()});const q=g.createRadialGradient(-20,0,10,0,22,90);q.addColorStop(0,"#0003");q.addColorStop(1,"#000a");g.fillStyle=q;g.beginPath();g.ellipse(0,22,67,86,0,0,7);g.fill();g.lineWidth=2;g.stroke();g.fillStyle="#000";
-  for(const s of[-1,1])for(const[x,y,r]of[[26,24,10],[30,54,11],[22,82,8]]){g.globalAlpha=.75;g.beginPath();g.ellipse(x*s,y,r,r*.8,0,0,7);g.fill()}g.globalAlpha=1;
-  for(const s of[-1,1]){poly(g,[[34*s,-88],[66*s,-96],[38*s,-74]],.95);poly(g,[[36*s,-74],[72*s,-66],[36*s,-58]],.95);poly(g,[[30*s,-60],[56*s,-38],[20*s,-50]],.95)}
-  const head=()=>{g.beginPath();g.moveTo(-34,-48);g.bezierCurveTo(-52,-84,-26,-128,0,-130);g.bezierCurveTo(26,-128,52,-84,34,-48);g.closePath()};
-  cut(g,()=>{head();g.fill()});g.globalAlpha=.38;head();g.fill();g.globalAlpha=.95;g.lineWidth=2.5;g.stroke();g.globalAlpha=1;
-  for(const s of[-1,1]){cut(g,()=>{g.beginPath();g.arc(25*s,-88,9,0,7);g.fill()});g.beginPath();g.arc(25*s,-88,5.5,0,7);g.fill()}
-  cut(g,()=>poly(g,[[-46,-52],[46,-52],[42,-34],[0,24],[-42,-34]],1,6))})},
-  red(g){turn(g,176,176,.32,()=>{g.lineJoin="round";poly(g,[[-42,-50],[42,-50],[38,-35],[0,18],[-38,-35]],.8);cut(g,()=>{for(const[x,y]of[[-22,-38],[0,-38],[22,-38],[-11,-22],[11,-22],[0,-6]]){g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}})})}},
- pin:{n:.84,ink(g){box(g,96,326,168,7,4,.35);g.lineWidth=2.5;g.beginPath();g.arc(180,170,142,0,7);g.stroke();g.lineWidth=9;g.globalAlpha=.4;g.beginPath();g.arc(180,170,137,.1,1.9);g.stroke()},
-  red(g){const q=g.createRadialGradient(130,110,20,180,170,134);q.addColorStop(0,"#0001");q.addColorStop(1,"#0004");g.fillStyle=q;g.beginPath();g.arc(180,170,131,0,7);g.fill();g.lineWidth=5;g.stroke();
-   g.fillStyle="#000";g.textAlign="center";const say=(t,y,f)=>{g.font=f;g.lineWidth=7;cut(g,()=>g.strokeText(t,180,y));g.fillText(t,180,y)};say("SIDD",190,"700 90px Georgia,serif");say("FOR TREASURER",228,"700 24px Georgia,serif");say("2024",100,"700 30px Georgia,serif")}},
  record:{n:.34,ink(g){const q=g.createLinearGradient(40,50,250,270);q.addColorStop(0,"#0006");q.addColorStop(.45,"#000d");q.addColorStop(1,"#0007");g.fillStyle=q;g.beginPath();g.arc(148,150,128,0,7);g.fill();g.fillStyle="#000";
   cut(g,()=>{g.lineWidth=3;for(let r=56;r<122;r+=13){g.beginPath();g.arc(148,150,r,0,7);g.stroke()}g.beginPath();g.arc(148,150,42,0,7);g.fill()});
   g.lineWidth=2;g.beginPath();g.arc(148,150,128,0,7);g.stroke();g.beginPath();g.arc(148,150,5,0,7);g.fill();
