@@ -26,6 +26,8 @@ a:hover{text-decoration-color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
 header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:12px 28px;font-weight:500;font-size:15px}
 header a{text-decoration:none;padding:10px 0}
+.pages{display:flex;gap:28px}
+header a[aria-current]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);padding-left:244px}
 .stage{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1}
 #art{display:block;width:100%;height:100%;color:var(--ink)}
@@ -51,6 +53,16 @@ dd{margin:2px 0 0;color:var(--soft);font-size:16px;line-height:1.5}
 .go{align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:10px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;transition:transform .2s}
 .go:hover{transform:translateY(-2px)}
 [hidden]{display:none!important}
+.ways button:not(.go){padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--soft)}
+.ways button:not(.go):hover{text-decoration-color:var(--red)}
+#note{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px;scroll-margin-bottom:24px}
+#note label{display:grid;gap:4px;font-size:15px}
+#note .wide{grid-column:1/-1}
+#note input,#note textarea{width:100%;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:16px}
+#note textarea{display:block;min-height:96px;resize:vertical}
+#note .go{justify-self:start;margin:0;border:0;font:inherit;font-weight:500;cursor:pointer}
+#note .go:disabled{opacity:.5}
+#said{margin:0;color:var(--ink);font-size:15px}
 :root.day header{background:var(--bg)}
 #one-day{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;padding-left:max(28px,7vw)}
 .photo{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1;margin:0;padding:68px 28px 22px 0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
@@ -62,83 +74,83 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
 .list{grid-column:1;grid-row:1;max-width:560px;padding:17svh 0 40svh}
 .list h1{margin-bottom:20px}
 .list ol{list-style:none;margin:30px 0 40px;padding:0}
-.list button{position:relative;display:block;width:100%;padding:15px 0;border:0;background:none;text-align:left;cursor:pointer;font:400 clamp(24px,2.05vw,30px)/1.22 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--soft);text-wrap:pretty;transition:color .3s}
+.list button{position:relative;display:block;width:100%;padding:15px 0 15px 28px;border:0;background:none;text-align:left;cursor:pointer;font:400 clamp(24px,2.05vw,30px)/1.22 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--soft);text-wrap:pretty;transition:color .3s}
 .list button:hover,.list button[aria-current]{color:var(--ink)}
-.list button::before{content:"";position:absolute;right:calc(100% + 12px);top:calc(15px + .58em);width:0;height:2px;background:var(--red);transition:width .35s cubic-bezier(.22,1,.36,1)}
-.list button[aria-current]::before{width:min(4vw,32px)}
+.list button::before{content:"";position:absolute;left:1px;top:calc(15px + .61em - 4px);width:8px;height:8px;border-radius:50%;background:var(--soft);opacity:.45;transition:background-color .3s,opacity .3s}
+.list button[aria-current]::before{background:var(--red);opacity:1}
+#college{padding-left:max(28px,7vw)}
+.uni{max-width:560px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 48px}
+.uni dl>div{display:grid;grid-template-columns:104px 1fr;padding:12px 0}
+.uni dt{font-weight:400;font-size:16px;line-height:1.5;color:var(--soft)}
+.uni dd{grid-column:2;margin:0;color:var(--ink)}
+.uni .go{margin-top:28px}
 @media(max-width:1080px){main{padding-left:204px}nav a{font-size:14px}}
 @media(max-width:900px){
- body{font-size:16px}header{padding:4px 20px;font-size:15px}
+ body{font-size:16px}header{padding:4px 20px;font-size:15px}.pages{gap:18px}
  main{display:block;padding:0}
  .stage{height:40svh;z-index:1;background:var(--bg);padding-top:44px}
  .stage::after{content:"";position:absolute;inset:100% 0 auto;height:22px;background:linear-gradient(var(--bg),transparent)}
  section{min-height:0;max-width:600px;margin:0 auto;padding:34px 20px 72px;scroll-margin-top:40svh}
  #top{padding-top:22px;padding-bottom:56px}
  #hello{min-height:60svh;justify-content:flex-start}
+ :root:has(#note:focus-within) .stage{position:relative}:root:has(#note:focus-within) header{background:var(--bg)}
  h1{margin-bottom:14px}h2{margin-bottom:20px}.lead{font-size:18px}
  nav{position:static;z-index:auto;transform:none;margin-top:8px}nav a{min-height:44px;font-size:16px;color:var(--ink);padding:0}
  nav a[aria-current]::before,nav a::before{width:16px;height:1px;background:var(--red)}
  nav a[href="#top"]{display:none}
+ #college{padding:0}
+ .uni{min-height:0;max-width:600px;margin:0 auto;padding:22px 20px 72px}
 }
 @media(max-width:900px) and (min-height:521px){
  #one-day{display:block;padding:0}
  .photo{height:46svh;z-index:1;background:var(--bg);padding:48px 20px 8px;gap:6px}
  figcaption{font-size:13px}
  .list{max-width:none;padding:20px 20px 22svh}
- .list button{font-size:23px;padding:13px 0}
- .list button::before{display:none}
+ .list button{font-size:23px;padding:13px 0 13px 24px}
+ .list button::before{top:calc(13px + .61em - 4px)}
 }
+@media(max-width:480px){header span{display:none}}
+@media(max-width:350px){header{padding:4px 14px;font-size:13px}.pages{gap:12px}}
 @media(max-width:900px) and (max-height:520px){.stage{position:relative;height:80svh}section{scroll-margin-top:40px}}
 @media(prefers-reduced-motion:reduce){:root.ready{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><a href="#top">Sidd Maheshwari</a><a href="https://www.linkedin.com/in/siddhant-maheshwari-/" target="_blank" rel="noopener">LinkedIn</a></header>
+<header><a href="#top">Sidd<span> Maheshwari</span></a><div class="pages"><a href="#college">College</a><a href="#one-day">My One Day</a><a href="https://www.linkedin.com/in/siddhant-maheshwari-/" target="_blank" rel="noopener">LinkedIn</a></div></header>
 <main id="home">
 <div class="stage"><canvas id="art" role="img" aria-label=""></canvas></div>
 <div class="text">
 
 <section id="top" data-art="globe" data-alt="A dotted globe with a red line from Ahmedabad, India to Dallas, Texas">
 <h1>Hi, I'm Sidd.</h1>
-<p class="lead">I grew up in Ahmedabad, a city in Western India, and moved to Texas at 17 to chase my dream of an American business education. Now I work in private markets consulting in Dallas, and I like building things.</p>
-<p>What I love most is listening to people: how they got where they are, and what life taught them along the way. My favorite conversations start with food, wander into markets and philosophy, and end in an argument about which movie to watch.</p>
-<nav aria-label="Sections"><a href="#top">Hi</a><a href="#building">What I'm building</a><a href="#story">My story</a><a href="#believe">What I believe</a><a href="#into">What I'm into</a><a href="#one-day">My One Day</a><a href="#hello">Say hello</a></nav>
+<p class="lead">I grew up in Ahmedabad, a city in Western India, and moved to Texas at 17 to pursue an American business education. I now work in private markets consulting in Dallas.</p>
+<p>Outside of work, I use AI to turn ideas into simple, useful tools. I learn the most by asking people how they built their careers.</p>
+<nav aria-label="Sections"><a href="#top">Hi</a><a href="#building">What I'm building</a><a href="#story">My story</a><a href="#believe">What I believe</a><a href="#into">What I'm into</a><a href="#hello">Say hello</a></nav>
 </section>
 
 <section id="building" data-art="house" data-alt="A dotted drawing of a house of cards with one red card at the top">
 <h2>What I'm building</h2>
-<p>I don't come from a software background, so I build with AI. I describe what I want, try it, and keep fixing it until it feels simple.</p>
+<p>I don't have a software background, so I build with AI: I describe what I need, test it, and refine it until it's simple to use.</p>
 <dl>
-<div><dt><a href="https://sidd-maheshwari.github.io/poker/">A poker odds app</a></dt><dd>Tap in your cards and see your chance of winning. It updates as people fold.</dd></div>
-<div><dt>Little AI helpers</dt><dd>They take the repetitive parts out of my week.</dd></div>
-<div><dt>Startup memos</dt><dd>Short write-ups on young companies I find interesting.</dd></div>
-<div><dt>This website</dt><dd>One set of dots that redraws itself as you scroll.</dd></div>
+<div><dt><a href="https://sidd-maheshwari.github.io/poker/">A poker odds app</a></dt><dd>Enter your cards and see your odds of winning. They update as players fold.</dd><dd style="margin-top:8px">Why I built it: I found a flaw in the online calculators I tried, so I made my own.</dd></div>
 </dl>
+<p style="margin-top:22px;color:var(--soft)">More projects to come.</p>
 </section>
 
-<section id="story" data-art="case" data-alt="A dotted drawing of a suitcase with a red luggage tag">
+<section id="story" data-art="dallas" data-alt="A dotted drawing of the Dallas skyline with Reunion Tower in red">
 <h2>My story</h2>
-<p class="lead">I grew up in Ahmedabad, India.</p>
-<p>Every summer, my dad would switch my cartoons to the stock market news. I resented that channel, until one day the red and green bars began to tell me stories.</p>
-<p>I went to Texas Christian University, where I ran for Student Body Treasurer in 2024 and finished second.</p>
-</section>
-
-<section id="dallas" data-nav="story" data-art="dallas" data-alt="A dotted drawing of the Dallas skyline with Reunion Tower in red">
-<h2>Dallas</h2>
-<p class="lead">Dallas is home now.</p>
-<p>I interned here twice, at Trive Capital in 2023 and Russell Reynolds in 2024, then moved over after I graduated.</p>
-<p>By day I work in private markets. After that, I'm usually building something.</p>
+<p class="lead">I came to Dallas through two summer internships, at Trive Capital in 2023 and Russell Reynolds in 2024, and moved here after graduating in 2025.</p>
+<p>Today I work in consulting, where I help some of the largest institutional investors manage their private markets portfolios.</p>
 </section>
 
 <section id="believe" data-art="compass" data-alt="A dotted drawing of a compass with a red needle">
 <h2>What I believe</h2>
 <dl class="truths">
-<div><dt>Support is a two-way street.</dt><dd>If I'm asking for it from you, you're definitely getting it from me.</dd></div>
-<div><dt>Start small, but start.</dt><dd>However small the first step is, taking it is what matters.</dd></div>
-<div><dt>Plans get dangerous when you stop reflecting.</dt><dd>I once chased goals so hard I forgot to ask if they'd make me happy.</dd></div>
-<div><dt>Learn something new every week.</dt><dd>My dad would always ask, "So, what did you learn this week? Tell me something new."</dd></div>
+<div><dt>Support is a two-way street.</dt><dd>If I ask for yours, you can count on mine.</dd></div>
+<div><dt>Start small, but start.</dt><dd>Taking the first step matters more than its size.</dd></div>
+<div><dt>Plans get dangerous when you stop reflecting.</dt><dd>It's worth asking whether a goal still makes sense, not only whether you're on track.</dd></div>
 <div><dt>Money is for independence, not for things.</dt><dd>That's what drew me to finance in the first place.</dd></div>
-<div><dt>Learn to work with AI, not against it.</dt><dd>I wrote this in 2021, a year before ChatGPT.</dd></div>
+<div><dt>Learn to work with AI, not against it.</dt><dd>I argued this in a 2021 college paper, a year before ChatGPT.</dd></div>
 </dl>
 </section>
 
@@ -146,19 +158,44 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
 <h2>What I'm into</h2>
 <p><strong>Sport.</strong> Cricket (India, always), tennis and lifting. Still chasing a 225 bench.</p>
 <p><strong>Poker.</strong> It's how <a href="https://sidd-maheshwari.github.io/poker/">the odds app</a> started.</p>
-<p><strong>Meditation.</strong> My mom once asked me, "So I'm paying for you to sit in silence?"</p>
-<p><strong>Coffee.</strong> More than I'd admit, though I still miss the full-milk kind back home.</p>
+<p><strong>Meditation.</strong> Keeps me calm, unless India is batting.</p>
+<p><strong>Coffee.</strong> More of it than I'd admit.</p>
 <p><strong>Music.</strong> My Spotify is coming here soon.</p>
-<p><strong>One day.</strong> I keep a list of things I want to do in this life, like a wrestling camp in Dagestan.</p>
-<a class="go" href="#one-day">See My One Day</a>
 </section>
 
 <section id="hello" data-art="plane" data-alt="A dotted drawing of a paper plane with a red trail">
 <h2>Say hello</h2>
-<p class="lead">If something here made you smile or made you curious, send me a message. Happy to share my resume too, just ask.</p>
-<a class="go" href="https://www.linkedin.com/in/siddhant-maheshwari-/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+<p class="lead">I'm always happy to connect. Use whichever is easiest for you. I can share my resume on request.</p>
+<dl class="ways">
+<div><dt><a href="https://www.linkedin.com/in/siddhant-maheshwari-/" target="_blank" rel="noopener">Message me on LinkedIn</a></dt><dd>Opens my profile.</dd></div>
+<div><dt><button type="button" aria-expanded="false" aria-controls="note">Fill out a short form</button></dt><dd>It goes straight to my inbox.</dd>
+<dd><form id="note" hidden>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
+<label class="wide">Message<textarea name="message" rows="4" required></textarea></label>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+<button class="go">Send</button>
+<p id="said" class="wide" role="status"></p>
+</form></dd></div>
+</dl>
 </section>
 
+</div>
+</main>
+
+<main id="college" data-art="frog" data-alt="A dotted drawing of a horned frog wearing a red bandana" hidden>
+<div class="text uni">
+<h1>College</h1>
+<p class="lead">Texas Christian University, 2021 to 2025.</p>
+<dl>
+<div><dt>Degree</dt><dd>Finance and Business Information Systems</dd><dd>Minor in FinTech</dd></div>
+<div><dt>Honors</dt><dd>Magna cum laude</dd><dd>Herndon Scholar, full tuition</dd><dd>John V. Roach Honors College</dd><dd>Dean's List, every semester</dd><dd>Lockheed Martin Finance Award</dd></div>
+<div><dt>Led</dt><dd>President, Finance Club</dd><dd>Vice President, South Asian Cultural Association</dd><dd>Representative, Student Government</dd><dd>Runner-up, Student Body Treasurer</dd></div>
+<div><dt>Worked</dt><dd>Resident Assistant</dd><dd>Student Assistant, Office of the CFO</dd></div>
+<div><dt>Programs</dt><dd>Frog Aides</dd><dd>Chancellor's Leadership Program</dd><dd>Neeley Mentorship Program</dd></div>
+<div><dt>Interned</dt><dd>Parker Securities, summer of 2022</dd><dd>Trive Capital, summer of 2023</dd><dd>Russell Reynolds, summer of 2024</dd></div>
+</dl>
+<a class="go" href="#top">Back to the start</a>
 </div>
 </main>
 
@@ -166,12 +203,12 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
 <figure class="photo"><div id="frame"></div><figcaption><span id="place"></span><a id="by" target="_blank" rel="noopener"></a></figcaption></figure>
 <div class="list">
 <h1>My One Day</h1>
-<p class="lead">Things I want to do in this life. A few are famous, but most of them nobody talks about. I'll keep adding to the list.</p>
+<p class="lead">Things I want to do in my lifetime. I'll keep adding to the list.</p>
 <ol>
 <li data-photo="lights" data-place="Lofoten, Norway" data-by="David Becker" data-from="https://unsplash.com/photos/6l_BHnEgKmY"><button type="button">Stand under the northern lights.</button></li>
 <li data-photo="dagestan" data-place="Dagestan, Russia" data-by="Evgeny Matveev" data-from="https://unsplash.com/photos/eNENm6rxTjc"><button type="button">Spend two weeks at a wrestling camp in the mountains of Dagestan.</button></li>
 <li data-photo="mongolia" data-place="Mongolia" data-by="naraa .in.ub" data-from="https://unsplash.com/photos/Hb0bl_gYorU"><button type="button">Ride a horse through the mountains of Mongolia.</button></li>
-<li data-photo="kailash" data-place="Mount Kailash, Tibet" data-by="Raimond Klavins" data-from="https://unsplash.com/photos/jjr93dEketA"><button type="button">Walk all the way around Mount Kailash, the mountain I can't stop thinking about.</button></li>
+<li data-photo="kailash" data-place="Mount Kailash, Tibet" data-by="Raimond Klavins" data-from="https://unsplash.com/photos/jjr93dEketA"><button type="button">Walk the full circuit around Mount Kailash in Tibet.</button></li>
 <li data-photo="volcano" data-place="Volcán de Fuego, Guatemala" data-by="Ben Turnbull" data-from="https://unsplash.com/photos/-S_iUQ87TXM"><button type="button">Trek up close to an active volcano and watch it erupt.</button></li>
 <li data-photo="sicily" data-place="Ragusa, Sicily" data-by="Antonio Sessa" data-from="https://unsplash.com/photos/yeLgLTP1lW0"><button type="button">Skip the Amalfi Coast and get lost in the hill towns of Tuscany and Sicily.</button></li>
 <li data-photo="verona" data-place="Verona, Italy" data-by="Antonio Sessa" data-from="https://unsplash.com/photos/vEbo1NX2qMo"><button type="button">Hear an opera at night in Verona's Roman arena.</button></li>
@@ -232,13 +269,18 @@ const ART={
   red(g){g.globalAlpha=.45;g.beginPath();g.arc(148,150,38,0,7);g.fill();g.globalAlpha=1;cut(g,()=>{g.beginPath();g.arc(148,150,9,0,7);g.fill();g.beginPath();g.arc(250,248,77,0,7);g.fill()});
    const q=g.createRadialGradient(222,214,6,250,248,74);q.addColorStop(0,"#0002");q.addColorStop(.5,"#0008");q.addColorStop(1,"#000e");g.fillStyle=q;g.beginPath();g.arc(250,248,72,0,7);g.fill();
    seam(g,()=>cut(g,()=>{g.lineWidth=21;g.beginPath();g.ellipse(-34,0,46,82,0,-1.2,1.2);g.stroke()}))}},
- case:{n:.08,ink(g){
-  g.lineWidth=9;g.globalAlpha=.85;g.beginPath();g.roundRect(138,64,84,54,14);g.stroke();g.globalAlpha=1;cut(g,()=>box(g,46,100,268,190,18,1));
-  const q=g.createLinearGradient(46,100,314,290);q.addColorStop(0,"#0002");q.addColorStop(1,"#000a");g.fillStyle=q;box(g,46,100,268,190,18,1,2.5);g.fillStyle="#000";
-  [96,240].forEach(x=>{box(g,x,100,24,190,0,.62,1.5);cut(g,()=>box(g,x+4,172,16,24,2,1));box(g,x+4,172,16,24,2,.1,2)});
-  [[46,100],[290,100],[46,266],[290,266]].forEach(([x,y])=>box(g,x,y,24,24,6,.75));box(g,46,194,268,1.6,0,.9);box(g,34,300,292,5,3,.28);
-  cut(g,()=>turn(g,196,150,.22,()=>box(g,-20,-6,44,76,6,1)))},
-  red(g){g.lineWidth=2.5;g.beginPath();g.moveTo(178,112);g.quadraticCurveTo(188,130,196,152);g.stroke();turn(g,196,150,.22,()=>{box(g,-16,-2,36,68,5,.82,2);cut(g,()=>{g.beginPath();g.arc(2,8,4,0,7);g.fill();box(g,-8,24,20,3,1,1);box(g,-8,32,20,3,1,1);box(g,-8,40,13,3,1,1)})})}},
+ frog:{n:.09,ink(g){turn(g,176,176,.32,()=>{g.lineCap=g.lineJoin="round";
+  for(const s of[-1,1])for(const[a,b,c,d,e,f]of[[44,-26,92,-44,106,-86],[46,66,100,74,96,122]]){g.globalAlpha=.6;g.lineWidth=18;g.beginPath();g.moveTo(a*s,b);g.lineTo(c*s,d);g.lineTo(e*s,f);g.stroke();g.globalAlpha=.9;g.lineWidth=4;for(const t of[-11,0,11]){g.beginPath();g.moveTo(e*s,f);g.lineTo(e*s+t,f+(f<0?-22:22));g.stroke()}}
+  g.globalAlpha=1;poly(g,[[-26,92],[26,92],[7,146],[0,176],[-7,146]],.6);
+  for(let a=0;a<6.28;a+=.196){const x=Math.cos(a),y=Math.sin(a);poly(g,[[66*x-7*y,22+84*y+7*x],[82*x,22+101*y],[66*x+7*y,22+84*y-7*x]],.8,0)}
+  cut(g,()=>{g.beginPath();g.ellipse(0,22,67,86,0,0,7);g.fill()});const q=g.createRadialGradient(-20,0,10,0,22,90);q.addColorStop(0,"#0003");q.addColorStop(1,"#000a");g.fillStyle=q;g.beginPath();g.ellipse(0,22,67,86,0,0,7);g.fill();g.lineWidth=2;g.stroke();g.fillStyle="#000";
+  for(const s of[-1,1])for(const[x,y,r]of[[26,24,10],[30,54,11],[22,82,8]]){g.globalAlpha=.75;g.beginPath();g.ellipse(x*s,y,r,r*.8,0,0,7);g.fill()}g.globalAlpha=1;
+  for(const s of[-1,1]){poly(g,[[34*s,-88],[66*s,-96],[38*s,-74]],.95);poly(g,[[36*s,-74],[72*s,-66],[36*s,-58]],.95);poly(g,[[30*s,-60],[56*s,-38],[20*s,-50]],.95)}
+  const head=()=>{g.beginPath();g.moveTo(-34,-48);g.bezierCurveTo(-52,-84,-26,-128,0,-130);g.bezierCurveTo(26,-128,52,-84,34,-48);g.closePath()};
+  cut(g,()=>{head();g.fill()});g.globalAlpha=.38;head();g.fill();g.globalAlpha=.95;g.lineWidth=2.5;g.stroke();g.globalAlpha=1;
+  for(const s of[-1,1]){cut(g,()=>{g.beginPath();g.arc(25*s,-88,9,0,7);g.fill()});g.beginPath();g.arc(25*s,-88,5.5,0,7);g.fill()}
+  cut(g,()=>poly(g,[[-46,-52],[46,-52],[42,-34],[0,24],[-42,-34]],1,6))})},
+  red(g){turn(g,176,176,.32,()=>{g.lineJoin="round";poly(g,[[-42,-50],[42,-50],[38,-35],[0,18],[-38,-35]],.8);cut(g,()=>{for(const[x,y]of[[-22,-38],[0,-38],[22,-38],[-11,-22],[11,-22],[0,-6]]){g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}})})}},
  dallas:{n:.1,ink(g){const b=(p,a)=>{cut(g,()=>poly(g,p,1,0));poly(g,p,a)},rows=(x,y,w,h,s)=>{g.globalAlpha=.55;for(let j=y;j<y+h;j+=s)g.fillRect(x,j,w,1.6);g.globalAlpha=1};
   b([[86,302],[86,214],[126,214],[126,302]],.18);
   b([[108,302],[108,104],[150,104],[150,302]],.14);g.lineWidth=2;for(let y=104;y<302;y+=66){g.beginPath();g.moveTo(108,y);g.lineTo(150,y+66);g.moveTo(150,y);g.lineTo(108,y+66);g.stroke()}for(const x of[116,129,142])box(g,x-1,x==129?68:82,2.4,38,0,.95);
@@ -301,13 +343,26 @@ function pick(i){if(i==on)return;lines[on]?.removeAttribute("aria-current");line
 function middle(){if(day.hidden)return;const mid=e=>{const q=e.getBoundingClientRect();return(q.top+q.bottom)/2},f=Math.min(1,scrollY/innerHeight*2),y=(mid(rows[0])+scrollY)*(1-f)+innerHeight*(innerWidth>900||innerHeight<521?.5:.7)*f;
  let best=0;rows.forEach((r,i)=>{if(Math.abs(mid(r)-y)<Math.abs(mid(rows[best])-y))best=i});pick(best)}
 lines.forEach((b,i)=>{b.addEventListener("click",()=>pick(i));b.addEventListener("focus",()=>pick(i));if(matchMedia("(hover:hover)").matches)b.addEventListener("pointermove",()=>pick(i))});
-function route(){const go=location.hash=="#one-day";if(go!=day.hidden)return;if(go)homeY=scrollY;root.classList.toggle("day",go);home.hidden=go;day.hidden=!go;document.title=(go?"My One Day, ":"")+"Sidd Maheshwari";
- if(go){root.classList.remove("end");scrollTo({top:0,behavior:"instant"});middle()}
- else{size();const s=jump&&$(location.hash.slice(1));s?s.scrollIntoView({behavior:"instant"}):scrollTo({top:homeY,behavior:"instant"});where();ink()}}
+/* College and My One Day are pages of their own. The drawing moves along to College */
+const uni=$("college"),pages=document.querySelectorAll(".pages a");let view=home;
+function route(){const next=location.hash=="#one-day"?day:location.hash=="#college"?uni:home;if(next==view)return;if(view==home)homeY=scrollY;view=next;root.classList.toggle("day",next!=home);
+ for(const m of[home,uni,day])m.hidden=m!=next;for(const a of pages)a.hash=="#"+next.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");document.title=(next==day?"My One Day, ":next==uni?"College, ":"")+"Sidd Maheshwari";
+ if(next!=home){root.classList.remove("end");scrollTo({top:0,behavior:"instant"})}
+ if(next==day)return middle();
+ next.prepend(cv.parentNode);size();
+ if(next==uni){cv.ariaLabel=uni.dataset.alt;show(uni.dataset.art);ink()}
+ else{const s=jump&&$(location.hash.slice(1));s?s.scrollIntoView({behavior:"instant"}):scrollTo({top:homeY,behavior:"instant"});where();ink()}}
 /* A clicked link goes to its section; the back button goes to where you were */
 addEventListener("click",e=>{jump=!!e.target.closest?.("a[href^='#']")});
 addEventListener("popstate",()=>setTimeout(()=>jump=false,50));
 addEventListener("hashchange",route);route();
+/* The form reaches my inbox through web3forms.com. KEY is the public access key from there */
+const KEY="d4b38550-84d6-4287-ba05-210634cc3f6e",note=$("note"),said=$("said"),opener=document.querySelector("[aria-controls=note]");
+opener.addEventListener("click",()=>{note.hidden=!note.hidden;opener.setAttribute("aria-expanded",!note.hidden);if(!note.hidden)note.scrollIntoView({block:"nearest"});where()});
+note.addEventListener("submit",async e=>{e.preventDefault();const b=note.querySelector(".go"),d=new FormData(note);b.disabled=true;said.textContent="Sending...";let sent=false;
+ d.append("access_key",KEY);d.append("subject","New message from your website");
+ try{if(KEY){const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});sent=r.ok&&(await r.json()).success}}catch{}
+ b.disabled=false;if(sent)note.reset();said.textContent=sent?"Thank you. Your message is on its way.":"That didn't send. Please message me on LinkedIn instead."});
 size();where();
 /* Smooth scrolling is for clicks. A link straight to a section should land there at once */
 addEventListener("load",()=>setTimeout(()=>root.classList.add("ready"),100));
