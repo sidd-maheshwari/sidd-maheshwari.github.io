@@ -18,7 +18,7 @@
 :root.end{--bg:light-dark(#0b0b0b,#fff);--ink:light-dark(#f2f2f2,#141414);--soft:light-dark(#a0a0a0,#686868);--line:light-dark(#303030,#dedede);--red:light-dark(#ff5a5f,#d3202f)}
 html,body{background:var(--bg)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+:root.ready{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 html,body,.stage{transition:background-color .6s}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--soft)}
@@ -89,7 +89,7 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;
  .list button::before{display:none}
 }
 @media(max-width:900px) and (max-height:520px){.stage{position:relative;height:80svh}section{scroll-margin-top:40px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){:root.ready{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -308,6 +308,8 @@ addEventListener("click",e=>{jump=!!e.target.closest?.("a[href^='#']")});
 addEventListener("popstate",()=>setTimeout(()=>jump=false,50));
 addEventListener("hashchange",route);route();
 size();where();
+/* Smooth scrolling is for clicks. A link straight to a section should land there at once */
+addEventListener("load",()=>setTimeout(()=>root.classList.add("ready"),100));
 addEventListener("scroll",()=>{where();middle()},{passive:true});addEventListener("resize",middle);
 const sizes=new ResizeObserver(()=>{size();where()});sizes.observe(cv);
 const themes=new MutationObserver(ink);themes.observe(root,{attributes:true,attributeFilter:["data-theme"]});
